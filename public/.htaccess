@@ -21,6 +21,7 @@ RewriteRule ^20[0-9][0-9]/[0-9][0-9]/.*$ / [L,R=301]
 RewriteRule ^(case-study|blog|tag)(/.*)?$ / [L,R=301]
 RewriteRule ^wp-content/uploads/2025/12/orvalta-company-profile-26-27\.pdf$ /media/2025/12/orvalta-company-profile-26-27.pdf [L,R=301]
 RewriteRule ^(wp-login\.php|wp-admin|xmlrpc\.php|wp-json) - [F,L]
+RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F,L]
 RewriteRule ^feed/?$ / [L,R=301]
 </IfModule>
 

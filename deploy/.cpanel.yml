@@ -1,9 +1,0 @@
-# cPanel > Git Version Control runs these tasks on "Deploy HEAD Commit".
-# Copies the built site into public_html. Files that no longer exist in the
-# build are left in place (nothing is deleted).
----
-deployment:
-  tasks:
-    - export DEPLOYPATH=$HOME/public_html/
-    - /bin/mkdir -p $DEPLOYPATH
-    - /usr/bin/rsync -a --exclude=.git --exclude=.cpanel.yml ./ $DEPLOYPATH
