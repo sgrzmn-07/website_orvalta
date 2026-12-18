@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import pageCss from '../../styles/pages/products.css?raw';
+import { categories, type Category } from '../../data/categories';
+import { site } from '../../site.config';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props as { cat: Category };
+const facts = [
+  ['Starting from', cat.priceFrom],
+  ['Minimum order', cat.moq],
+  ['Turnaround', cat.turnaround],
+].filter(([, v]) => v) as [string, string][];
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Orvalta, I'd like a quote for ${cat.heading.toLowerCase()}.`)}`;
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Products', item: `${site.url}/products/` },
+    { '@type': 'ListItem', position: 2, name: cat.heading, item: `${site.url}/products/${cat.slug}/` },
+  ],
+};
+---
+<Base title={`${cat.heading} in the UAE | Orvalta`} description={cat.description} bodyClass="wp-singular page-template-default page wp-embed-responsive wp-theme-archub sidebar-widgets-outline lazyload-enabled elementor-default elementor-kit-37 elementor-page orv-category-page" pageCss={pageCss}>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+<SiteHeader />
+<div class="titlebar titlebar-split">
+<div class="titlebar-inner">
+<div class="container titlebar-container">
+<div class="row titlebar-container d-flex flex-wrap align-items-center">
+<div class="titlebar-col col-xs-12 col-md-6">
+<h1>{cat.heading}</h1>
+</div>
+<div class="titlebar-col col-xs-12 col-md-6 text-end">
+<p>{cat.intro}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main class="content" id="lqd-site-content">
+<div class="container orv-wrap" id="lqd-contents-wrap">
+<nav aria-label="Product categories">
+<ul class="orv-cat-nav">
+<li><a href="/products/">All products</a></li>
+{categories.map((c) => <li><a href={`/products/${c.slug}/`} aria-current={c.slug === cat.slug ? 'page' : undefined}>{c.heading}</a></li>)}
+</ul>
+</nav>
+{facts.length > 0 && (
+<ul class="orv-cat-facts">
+{facts.map(([k, v]) => <li><strong>{k}</strong>{v}</li>)}
+</ul>
+)}
+<p>Every item can be made to your requirement: material, thickness, colours and branding. <a href={wa} target="_blank" rel="noopener" data-wa-product={cat.heading}>Ask us on WhatsApp</a> or use the form below.</p>
+<div class="elementor-widget-ld_portfolio">
+<ProductGrid category={cat.slug} />
+</div>
+<section class="orv-cat-quote" aria-labelledby="quote-heading" style="padding:60px 0 90px">
+<div class="row">
+<div class="col-md-8 col-md-offset-2">
+<h2 id="quote-heading" class="h3">Get a quote for {cat.heading.toLowerCase()}</h2>
+<p>Tell us what you need and how many. We reply by phone, WhatsApp or email.</p>
+<div class="lqd-contact-form lqd-contact-form-inputs-underlined lqd-contact-form-button-round">
+<QuoteForm product={cat.heading} />
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<SiteFooter />
+</Base>

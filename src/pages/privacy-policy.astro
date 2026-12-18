@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import pageCss from '../styles/pages/products.css?raw';
+import { site } from '../site.config';
+const updated = '18 December 2026';
+---
+<Base title="Privacy Policy | Orvalta" description="How Orvalta collects and uses the details you send through our website forms, WhatsApp and email, and the choices you have." bodyClass="wp-singular page-template-default page wp-embed-responsive wp-theme-archub sidebar-widgets-outline lazyload-enabled elementor-default elementor-kit-37" pageCss={pageCss}>
+<SiteHeader />
+<div class="titlebar titlebar-split">
+<div class="titlebar-inner">
+<div class="container titlebar-container">
+<div class="row titlebar-container d-flex flex-wrap align-items-center">
+<div class="titlebar-col col-xs-12 col-md-6">
+<h1>Privacy Policy</h1>
+</div>
+<div class="titlebar-col col-xs-12 col-md-6 text-end">
+<p>Last updated {updated}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main class="content" id="lqd-site-content">
+<div class="container">
+<article class="orv-prose">
+<p>This policy explains what information {site.name} ("we", "us") collects when you use orvalta.com, how we use it, and the choices you have. If you have a question about it, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><strong>Details you send us.</strong> When you fill in a quote or contact form, we receive your name, phone or WhatsApp number, email address if you give one, what you need, quantity, deadline, any message, and any artwork file you attach.</li>
+<li><strong>Newsletter signups.</strong> If you register in our community, we receive your email address.</li>
+<li><strong>WhatsApp, phone and email.</strong> If you contact us this way, we receive what you send and your number or address.</li>
+<li><strong>Usage data.</strong> We use Google Analytics and Google Tag Manager to understand how the site is used, for example which pages are visited and which buttons are clicked. These tools set cookies and receive your IP address and browser details.</li>
+<li><strong>Spam protection.</strong> Our forms use Cloudflare Turnstile, which checks that a person, not a bot, is sending the form. It processes your IP address and browser details.</li>
+</ul>
+
+<h2>How we use it</h2>
+<ul>
+<li>To answer your enquiry, prepare a quote, and deliver your order.</li>
+<li>To send you updates if you signed up for them. You can ask us to stop at any time.</li>
+<li>To keep the site working, secure and free of spam.</li>
+<li>To understand which pages and products are useful, so we can improve the site.</li>
+</ul>
+<p>We do not sell your personal information.</p>
+
+<h2>Who we share it with</h2>
+<p>We share information only with services that help us run the site and our business: our web host (which sends form emails), our email provider, Google (Analytics and Tag Manager), Cloudflare (Turnstile and site delivery) and WhatsApp (Meta) when you message us there. We may also share information when the law requires it.</p>
+
+<h2>Cookies</h2>
+<p>The site uses cookies for analytics and to remember that you closed the cookie notice. You can block or delete cookies in your browser settings. The site still works without them.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep enquiries and order details for as long as we need them to serve you and to meet our legal and accounting duties. Then we delete them.</p>
+
+<h2>Your choices</h2>
+<p>You can ask us for a copy of the personal information we hold about you, or ask us to correct or delete it. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will reply as soon as we can.</p>
+
+<h2>Changes</h2>
+<p>We may update this policy. The date at the top shows when it last changed.</p>
+</article>
+</div>
+</main>
+<SiteFooter />
+</Base>

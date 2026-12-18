@@ -1,0 +1,64 @@
+---
+// Product cards in the original ArcHub portfolio markup, driven by src/data/products.ts.
+import { products as allProducts, type Product } from '../data/products';
+import { categories } from '../data/categories';
+import { site } from '../site.config';
+
+interface Props {
+  /** Only show this category, without the filter bar. */
+  category?: string;
+}
+const { category } = Astro.props;
+const list: Product[] = category ? allProducts.filter((p) => p.category === category) : allProducts;
+const catName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
+const filterCats = [...categories].sort((a, b) => a.name.localeCompare(b.name));
+const waLink = (name: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Orvalta, I'd like a quote for: ${name}`)}`;
+const quoteLink = (name: string) => `/contact-orvalta/?product=${encodeURIComponent(name)}#quote`;
+const sizes = '(min-width: 992px) 380px, (min-width: 768px) 50vw, 100vw';
+---
+<div class="lqd-pf-grid lqd-pf-grid-ab02def">
+{!category && (
+<div class="liquid-filter-items align-items-center lqd-filter-style-default">
+<div class="liquid-filter-items-inner flex-grow-1">
+<ul class="filter-list filter-list-inline d-flex align-items-center hidden-xs hidden-sm" id="lqd-pf-filter-179318255">
+<li class="active" data-filter="*"><span>All</span></li>
+{filterCats.map((c) => <li data-filter={`.${c.slug}`}><span>{c.name}</span></li>)}
+</ul>
+<div class="lqd-filter-dropdown visible-xs visible-sm" data-form-options='{ "dropdownAppendTo": "self" }'>
+<label class="screen-reader-text" for="lqd-filter-dropdown-lqd-pf-filter-179318255">Filter products by category</label>
+<select id="lqd-filter-dropdown-lqd-pf-filter-179318255" name="lqd-filter-dropdown-lqd-pf-filter-179318255">
+<option data-filter="*" selected value="*">All</option>
+{filterCats.map((c) => <option data-filter={`.${c.slug}`} value={`.${c.slug}`}>{c.name}</option>)}
+</select>
+</div>
+</div>
+</div>
+)}
+<div class="lqd-pf-row row d-flex flex-wrap lqd-pf-grid-ab02def" data-liquid-masonry="true" data-masonry-options={category ? '{}' : '{ "filtersID": "#lqd-pf-filter-179318255", "filtersCounter": true }'} id="lqd-pf-grid-ab02def">
+{list.map((p, i) => (
+<div class={`lqd-pf-column col-md-4 col-sm-6 col-xs-12 masonry-item ${p.category}`}>
+<article class={`lqd-pf-item lqd-pf-item-style-2 lqd-pf-overlay-bg-scale lqd-pf-dark pf-details-h-mid liquid-portfolio has-post-thumbnail liquid-portfolio-category-${p.category}`} id={p.slug}>
+<div class="lqd-pf-item-inner">
+<div class="lqd-pf-img mb-3 pos-rel border-radius-6 overflow-hidden">
+<figure>
+<figure class="w-100"><img alt={p.name} class="w-100 wp-post-image" data-aspect={String(p.width / p.height)} decoding="async" loading={i < 3 ? undefined : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} width={p.width} height={p.height} sizes={sizes} src={p.src} srcset={p.srcset} /></figure>
+</figure>
+<span class="lqd-pf-overlay-bg lqd-overlay d-flex align-items-center justify-content-center" aria-hidden="true">
+<i class="lqd-icn-ess icon-md-arrow-forward"></i>
+</span>
+</div>
+<div class="lqd-pf-details">
+<h3 class="lqd-pf-title mt-0 mb-1 h5">{p.name}</h3> <ul class="reset-ul inline-nav lqd-pf-cat d-inline-flex pos-rel z-index-2"><li><a href={`/products/${p.category}/`}>{catName(p.category)}</a></li></ul>
+<p class="orv-pf-actions pos-rel z-index-2">
+<a class="orv-pf-quote" href={quoteLink(p.name)} aria-label={`Get a quote for ${p.name}`}>Get a quote</a>
+<a class="orv-pf-wa" href={waLink(p.name)} target="_blank" rel="noopener" data-wa-product={p.name} aria-label={`Ask about ${p.name} on WhatsApp`}>WhatsApp us</a>
+</p>
+</div>
+<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="ab02def" href={p.full} aria-label={`View a larger photo of ${p.name}`}></a>
+</div>
+</article>
+</div>
+))}
+</div>
+</div>

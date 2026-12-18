@@ -28,9 +28,27 @@ interface Props {
   description?: string;
   bodyClass?: string;
   pageCss?: string;
+  noindex?: boolean;
+  /** Image to preload, e.g. the first hero slide. */
+  preloadImage?: string;
 }
 
-const { title, description = site.description, bodyClass = '', pageCss = '' } = Astro.props;
+const { title, description = site.description, bodyClass = '', pageCss = '', noindex = false, preloadImage } = Astro.props;
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: new URL('/favicon-192.png', site.url).href,
+  image: new URL(site.ogImage, site.url).href,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone.replace(/\s+/g, ''),
+  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  // Same hours as the footer. Add `address` once confirmed.
+  openingHours: 'Mo-Fr 09:00-18:00',
+};
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 <!doctype html>
@@ -40,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -48,6 +66,10 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(site.ogImage, site.url).href} />
     <meta name="theme-color" content="#941434" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(orgLd)} />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" />
     <link rel="icon" href="/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -69,7 +91,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       </>
     )}
   </head>
-  <body class={bodyClass} dir="ltr" data-mobile-nav-breakpoint="1200" data-mobile-nav-style="minimal" data-mobile-nav-scheme="gray" data-mobile-nav-trigger-alignment="right" data-mobile-header-scheme="gray" data-mobile-logo-alignment="default" data-mobile-header-builder="true" data-overlay-onmobile="false" data-lqd-cc="true">
+  <body class={bodyClass} dir="ltr" data-mobile-nav-breakpoint="1200" data-mobile-nav-style="minimal" data-mobile-nav-scheme="gray" data-mobile-nav-trigger-alignment="right" data-mobile-header-scheme="gray" data-mobile-logo-alignment="default" data-mobile-header-builder="true" data-overlay-onmobile="false" data-lqd-cc="true" data-turnstile-sitekey={site.turnstileSiteKey || undefined}>
     {/* Page CSS from Elementor. Must load after the bundled theme CSS, which Astro puts at the end of <head>. */}
     {pageCss && <style is:inline set:html={pageCss} />}
     <a class="screen-reader-text skip-link" href="#lqd-site-content">Skip to content</a>

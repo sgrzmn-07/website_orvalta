@@ -1,0 +1,58 @@
+---
+// One short quote form, used on the home, products, contact and category pages.
+// Posts to /contact.php (see public/contact.php). Keeps the Contact Form 7 classes
+// so it picks up the theme's form styles.
+import { categories } from '../data/categories';
+import { site } from '../site.config';
+
+interface Props {
+  /** Preselect this product/category in the "What do you need?" field. */
+  product?: string;
+  /** Prefix for field ids, so two forms on one page don't clash. */
+  id?: string;
+  submitLabel?: string;
+}
+const { product = '', id = 'quote', submitLabel = 'Send quote request' } = Astro.props;
+const options = [...categories.map((c) => c.heading), 'Something else'];
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+const f = (n: string) => `${id}-${n}`;
+---
+<div class="wpcf7 no-js orv-quote" id={id} dir="ltr" lang="en-US">
+<form action="/contact.php" aria-label="Quote request form" class="wpcf7-form init" data-contact-form="" method="post" enctype="multipart/form-data">
+<input aria-hidden="true" autocomplete="off" class="hp-field" name="website" tabindex="-1" type="text" />
+<input type="hidden" name="form_type" value="quote" />
+<div class="row">
+<div class="col-md-6">
+<p><label class="orv-label" for={f('name')}>Your name *</label><span class="wpcf7-form-control-wrap" data-name="your-name"><input id={f('name')} aria-required="true" autocomplete="name" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" maxlength="200" name="your-name" placeholder="Full name" type="text" /></span></p>
+</div>
+<div class="col-md-6">
+<p><label class="orv-label" for={f('phone')}>Phone or WhatsApp *</label><span class="wpcf7-form-control-wrap" data-name="your-phone"><input id={f('phone')} aria-required="true" autocomplete="tel" inputmode="tel" class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-required" maxlength="60" name="your-phone" placeholder="+971 5x xxx xxxx" type="tel" /></span></p>
+</div>
+<div class="col-md-6">
+<p><label class="orv-label" for={f('email')}>Email (optional)</label><span class="wpcf7-form-control-wrap" data-name="your-email"><input id={f('email')} autocomplete="email" class="wpcf7-form-control wpcf7-email wpcf7-text" maxlength="254" name="your-email" placeholder="you@company.com" type="email" /></span></p>
+</div>
+<div class="col-md-6">
+<p><label class="orv-label" for={f('product')}>What do you need?</label><span class="wpcf7-form-control-wrap" data-name="your-product"><select id={f('product')} class="wpcf7-form-control wpcf7-select" name="your-product" data-quote-product data-preselect={product}><option value="">Choose a product</option>{options.map((o) => <option value={o}>{o}</option>)}</select></span></p>
+</div>
+<div class="col-md-6">
+<p><label class="orv-label" for={f('qty')}>Quantity</label><span class="wpcf7-form-control-wrap" data-name="your-quantity"><input id={f('qty')} class="wpcf7-form-control wpcf7-text" maxlength="60" name="your-quantity" placeholder="e.g. 50 pieces" type="text" /></span></p>
+</div>
+<div class="col-md-6">
+<p><label class="orv-label" for={f('date')}>Needed by</label><span class="wpcf7-form-control-wrap" data-name="your-deadline"><input id={f('date')} class="wpcf7-form-control wpcf7-date wpcf7-text" name="your-deadline" type="date" /></span></p>
+</div>
+<div class="col-xs-12">
+<p><label class="orv-label" for={f('msg')}>Details (optional)</label><span class="wpcf7-form-control-wrap" data-name="your-message"><textarea id={f('msg')} class="wpcf7-form-control wpcf7-textarea" cols="10" maxlength="3000" name="your-message" placeholder="Sizes, colours, logo placement, anything else" rows="3"></textarea></span></p>
+</div>
+<div class="col-xs-12">
+<p><label class="orv-label" for={f('file')}>Artwork or logo (optional, up to 8 MB)</label><span class="wpcf7-form-control-wrap" data-name="artwork"><input id={f('file')} class="wpcf7-form-control wpcf7-file orv-file" name="artwork" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.ai,.eps,.psd" data-max-bytes="8388608" /></span></p>
+</div>
+<div class="col-xs-12">
+<p class="orv-consent">We use your details only to answer this request. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+</div>
+<div class="col-xs-12">
+<p class="orv-quote-actions"><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value={submitLabel} /><a class="orv-quote-wa" href={wa} target="_blank" rel="noopener"><span aria-hidden="true" class="qlwapp-whatsapp-icon"></span> Chat on WhatsApp instead</a></p>
+</div>
+</div>
+<div aria-live="polite" class="wpcf7-response-output" role="status"></div>
+</form>
+</div>

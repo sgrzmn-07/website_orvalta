@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import QuoteForm from '../components/QuoteForm.astro';
 import pageCss from '../styles/pages/contact.css?raw';
 ---
-<Base title="Contact Us \u2013 Orvalta \u2013 Printing & Uniforms" description="" bodyClass="wp-singular page-template-default page page-id-8013 wp-embed-responsive wp-theme-archub sidebar-widgets-outline lazyload-enabled elementor-default elementor-kit-37 elementor-page elementor-page-8013" pageCss={pageCss}>
+<Base title="Contact Orvalta | Get a Quote for Uniforms & Printing" description="Ask Orvalta for a quote on uniforms, custom apparel, printing or event branding. Message us on WhatsApp, call +971 545 89 3747 or send the form." bodyClass="wp-singular page-template-default page page-id-8013 wp-embed-responsive wp-theme-archub sidebar-widgets-outline lazyload-enabled elementor-default elementor-kit-37 elementor-page elementor-page-8013" pageCss={pageCss}>
 <SiteHeader />
 <div class="titlebar titlebar-split">
 <div class="titlebar-inner">
@@ -14,7 +15,7 @@ import pageCss from '../styles/pages/contact.css?raw';
 <h1>Contact Us</h1>
 </div>
 <div class="titlebar-col col-xs-12 col-md-6 text-end">
-<p>Through a unique combination of design disciplines and expert operations. We deliver you — Happiness</p>
+<p>Tell us what you need and we will send you a quote.</p>
 </div>
 </div>
 </div>
@@ -65,24 +66,13 @@ import pageCss from '../styles/pages/contact.css?raw';
 <div class="elementor-element elementor-element-06fd286 elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="06fd286" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-a7ee4d">
-<p class="ld-fh-element d-inline-block pos-rel lqd-highlight-classic lqd-highlight-grow-left p"> Whether it’s uniforms, printing, or a bold brand idea — we’re here to listen, advise, and deliver. Drop us a message and let’s make it happen.</p> </div>
+<p class="ld-fh-element d-inline-block pos-rel lqd-highlight-classic lqd-highlight-grow-left p"> Whether it’s uniforms, printing, or a bold brand idea — we’re here to listen, advise, and deliver. Send the form below or message us on WhatsApp.</p> </div>
 </div>
 </div>
 <div class="elementor-element elementor-element-82723aa elementor-widget elementor-widget-ld_cf722" data-e-type="widget" data-element_type="widget" data-id="82723aa" data-widget_type="ld_cf722.default">
 <div class="elementor-widget-container">
 <div class="lqd-contact-form lqd-contact-form-inputs-underlined lqd-contact-form-button-block lqd-contact-form-button-lg lqd-contact-form-button-border-none">
-<div class="wpcf7 no-js" data-wpcf7-id="125" dir="ltr" id="wpcf7-f125-p8013-o1" lang="en-US">
-<div class="screen-reader-response"><p aria-atomic="true" aria-live="polite" role="status"></p> <ul></ul></div>
-<form action="/contact.php" aria-label="Contact form" class="wpcf7-form init" data-contact-form="" method="post"><input aria-hidden="true" autocomplete="off" class="hp-field" name="website" tabindex="-1" type="text"/>
-
-<p><span class="wpcf7-form-control-wrap" data-name="your-name"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" maxlength="400" name="your-name" placeholder="Your Name" size="40" type="text" value=""/></span><br/>
-<span class="wpcf7-form-control-wrap" data-name="your-email"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" maxlength="400" name="your-email" placeholder="Email Address" size="40" type="email" value=""/></span><br/>
-<span class="wpcf7-form-control-wrap" data-name="tel-418"><input aria-invalid="false" class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel" maxlength="400" name="tel-418" placeholder="Phone Number" size="40" type="tel" value=""/></span><br/>
-<span class="wpcf7-form-control-wrap" data-name="your-message"><textarea aria-invalid="false" class="wpcf7-form-control wpcf7-textarea" cols="10" maxlength="2000" name="your-message" placeholder="Your Requirement" rows="4"></textarea></span><br/>
-<input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Send Message"/>
-</p><div aria-hidden="true" class="wpcf7-response-output"></div>
-</form>
-</div>
+<QuoteForm />
 </div>
 </div>
 </div>

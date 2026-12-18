@@ -1,8 +1,11 @@
 ---
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../site.config';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Orvalta, I'd like a quote.")}`;
 import Base from '../layouts/Base.astro';
 import pageCss from '../styles/pages/home.css?raw';
 ---
-<Base title="Orvalta \u2013 Printing & Uniforms \u2013 For Business and Branding" description="" bodyClass="home wp-singular page-template-default page page-id-169 wp-embed-responsive wp-theme-archub sidebar-widgets-outline page-scheme-light lazyload-enabled elementor-default elementor-kit-37 elementor-page elementor-page-169" pageCss={pageCss}>
+<Base preloadImage="/media/2023/02/slider-01.webp" title="Orvalta | Custom Uniforms, Printing & Branding in the UAE" description="Staff uniforms, custom apparel, business printing, packaging and event branding for UAE businesses. Get a quote from Orvalta on WhatsApp or by email." bodyClass="home wp-singular page-template-default page page-id-169 wp-embed-responsive wp-theme-archub sidebar-widgets-outline page-scheme-light lazyload-enabled elementor-default elementor-kit-37 elementor-page elementor-page-169" pageCss={pageCss}>
 <main class="content" id="lqd-site-content">
 <div class="container" id="lqd-contents-wrap">
 <div class="elementor elementor-169" data-elementor-id="169" data-elementor-type="wp-page">
@@ -60,7 +63,6 @@ import pageCss from '../styles/pages/home.css?raw';
 <ul class="main-nav d-flex reset-ul lqd-menu-counter-right lqd-menu-items-block main-nav-hover-default" data-submenu-options='{"toggleType":"slide","handler":"click"}' id="primary-nav"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-10341" id="menu-item-10341"><a href="/">Home</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10014" id="menu-item-10014"><a href="/about-us/">Inside Orvalta</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10465" id="menu-item-10465"><a href="/products/">All Products</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10757" id="menu-item-10757"><a href="/case-study/">Case Studies</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10015" id="menu-item-10015"><a href="/contact-orvalta/">Contact Us</a></li>
 </ul> </div>
 </div>
@@ -141,7 +143,6 @@ info@orvalta.com</p> </div>
 <ul class="main-nav d-flex reset-ul lqd-menu-counter-right lqd-menu-items-block main-nav-hover-default" data-submenu-options='{"toggleType":"slide","handler":"click"}' id="primary-nav"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-10341"><a href="/">Home</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10014"><a href="/about-us/">Inside Orvalta</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10465"><a href="/products/">All Products</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10757"><a href="/case-study/">Case Studies</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10015"><a href="/contact-orvalta/">Contact Us</a></li>
 </ul> </div>
 </div>
@@ -184,6 +185,11 @@ info@orvalta.com</p> </div>
 </div>
 <div class="elementor-element elementor-element-8a7cbdc e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="8a7cbdc" data-settings='{"background_background":"classic"}'>
 <div class="elementor-element elementor-element-f29119a e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="f29119a">
+<div class="orv-hero">
+<h1 class="orv-hero-title">Uniforms, printing and branding for UAE businesses</h1>
+<p class="orv-hero-sub">Staff uniforms, custom apparel, business printing and event branding, made to your brand.</p>
+<p class="orv-hero-cta"><a class="orv-btn orv-btn-wa" href={wa} target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="orv-btn orv-btn-ghost" href="/media/2025/12/orvalta-company-profile-26-27.pdf" target="_blank" rel="noopener">Download catalog <span class="screen-reader-text">(PDF)</span></a></p>
+</div>
 <div class="elementor-element elementor-element-866d21d elementor-widget elementor-widget-ld_carousel" data-e-type="widget" data-element_type="widget" data-id="866d21d" data-widget_type="ld_carousel.default">
 <div class="elementor-widget-container">
 <div class="carousel-container pos-rel carousel-nav-left carousel-nav-size-default carousel-nav-shaped carousel-nav-solid carousel-nav-square carousel-nav-left carousel-nav-floated no carousel-dots-mobile-inside carousel-dots-mobile-center">
@@ -199,7 +205,7 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-77aa674a elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="77aa674a" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-7d42e0">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> BUILD IMPACT </h2> </div>
+<p class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2 orv-slide-caption" aria-hidden="true"> BUILD IMPACT </p> </div>
 </div>
 </div>
 </div>
@@ -217,7 +223,7 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-1c2df5d9 elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="1c2df5d9" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-91633a">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> CLEAR &amp; PRECISE</h2> </div>
+<p class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2 orv-slide-caption" aria-hidden="true"> CLEAR &amp; PRECISE</p> </div>
 </div>
 </div>
 </div>
@@ -235,7 +241,7 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-5e44bad3 elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="5e44bad3" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-765dc8">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> LIVING BRAND</h2> </div>
+<p class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2 orv-slide-caption" aria-hidden="true"> LIVING BRAND</p> </div>
 </div>
 </div>
 </div>
@@ -310,7 +316,7 @@ info@orvalta.com</p> </div>
 <div class="iconbox-icon-wrap"><div class="iconbox-icon-container d-inline-flex"><svg aria-hidden="true" class="e-font-icon-svg e-fas-sticky-note" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg></div></div>
 <div class="contents">
 <h3 class="lqd-iconbox-heading">Malls &amp; Event <br/> Branding </h3> <p class="lqd-iconbox-content"> </p>
-<a class="elementor-button btn align-items-center justify-content-center pos-rel overflow-hidden ws-nowrap btn-naked btn-icon-shaped btn-no-label" href="/products/">
+<a class="elementor-button btn align-items-center justify-content-center pos-rel overflow-hidden ws-nowrap btn-naked btn-icon-shaped btn-no-label" href="/products/" aria-label="See all products">
 </a>
 </div>
 </div>
@@ -358,8 +364,8 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-8a87f81 elementor-widget elementor-widget-ld_button" data-e-type="widget" data-element_type="widget" data-id="8a87f81" data-widget_type="ld_button.default">
 <div class="elementor-widget-container">
 <a class="elementor-button btn align-items-center justify-content-center pos-rel overflow-hidden ws-nowrap btn-solid btn-hover-bg-unfill btn-hover-bg-unfill-y btn-hover-bg-unfill-top btn-has-label" href="/about-us/">
-<span class="btn-txt d-block pos-rel z-index-3" data-text="See details">
-											See details									</span>
+<span class="btn-txt d-block pos-rel z-index-3" data-text="About Orvalta">
+											About Orvalta									</span>
 </a>
 </div>
 </div>
@@ -406,7 +412,7 @@ info@orvalta.com</p> </div>
 <div class="iconbox d-flex flex-grow-1 pos-rel flex-column iconbox-default" id="ld_icon_box_33fb0c6">
 <div class="iconbox-icon-wrap"><div class="iconbox-icon-container d-inline-flex"><svg height="146.248" viewbox="0 0 134.532 146.248" width="134.532" xmlns="http://www.w3.org/2000/svg"><path d="M6.868-114.13a31.413,31.413,0,0,1,2.525-12.928,30.25,30.25,0,0,1,6.767-9.7,29.113,29.113,0,0,1,9.8-6.161,32.286,32.286,0,0,1,11.615-2.121,32.286,32.286,0,0,1,11.615,2.121,29.113,29.113,0,0,1,9.8,6.161,30.25,30.25,0,0,1,6.767,9.7,31.413,31.413,0,0,1,2.525,12.928v84.436a31.413,31.413,0,0,1-2.525,12.928,30.25,30.25,0,0,1-6.767,9.7,29.113,29.113,0,0,1-9.8,6.161A32.286,32.286,0,0,1,37.572,1.212,32.286,32.286,0,0,1,25.957-.909a29.113,29.113,0,0,1-9.8-6.161,30.25,30.25,0,0,1-6.767-9.7A31.413,31.413,0,0,1,6.868-29.694Zm20.6,84.436A10.188,10.188,0,0,0,30.3-22.321a9.664,9.664,0,0,0,7.272,2.929,9.664,9.664,0,0,0,7.272-2.929,10.188,10.188,0,0,0,2.828-7.373V-114.13a10.188,10.188,0,0,0-2.828-7.373,9.664,9.664,0,0,0-7.272-2.929A9.664,9.664,0,0,0,30.3-121.5a10.188,10.188,0,0,0-2.828,7.373Zm76.962-53.53q9.292,0,12.827-2.222t3.535-10.3v-18.584a10.043,10.043,0,0,0-2.727-7.272,9.765,9.765,0,0,0-7.373-2.828q-5.454,0-7.777,3.434a11.928,11.928,0,0,0-2.323,6.666v11.716h-20.6v-11.918a29.94,29.94,0,0,1,2.424-11.918,28.978,28.978,0,0,1,6.666-9.7,33.125,33.125,0,0,1,9.9-6.464,30.44,30.44,0,0,1,12.12-2.424q8.484,0,14.039,3.333a32.327,32.327,0,0,1,8.383,6.767,44.135,44.135,0,0,1,3.535,4.848,23.593,23.593,0,0,1,2.525,5.858q1.818,6.666,1.818,19.8,0,7.474-.3,12.12a25.354,25.354,0,0,1-1.515,7.676,15.352,15.352,0,0,1-3.939,5.454,46.717,46.717,0,0,1-6.969,4.848,39.13,39.13,0,0,1,7.373,5.656,16.632,16.632,0,0,1,3.737,6.06,31.3,31.3,0,0,1,1.414,8.585q.2,4.949.2,12.625,0,7.07-.3,11.716a60.284,60.284,0,0,1-.909,7.676,23.943,23.943,0,0,1-1.616,5.454,33.245,33.245,0,0,1-2.626,4.646,32.638,32.638,0,0,1-9.8,9.393q-5.959,3.737-15.655,3.737A36.314,36.314,0,0,1,100.192-.4a28.087,28.087,0,0,1-9.9-5.252,28.516,28.516,0,0,1-7.373-9.494,31.838,31.838,0,0,1-2.929-14.342V-41.208h20.6V-30.5a11.709,11.709,0,0,0,2.727,7.979,9.278,9.278,0,0,0,7.373,3.131,9.278,9.278,0,0,0,7.373-3.131,12.315,12.315,0,0,0,2.727-8.383v-20.6q0-8.484-3.232-11.11a8.988,8.988,0,0,0-4.949-2.02,66.5,66.5,0,0,0-8.181-.4Z" fill="currentColor" transform="translate(-6.868 145.036)"></path></svg></div></div>
 <div class="contents">
-<h3 class="lqd-iconbox-heading">24/7<br/>Support </h3> <p class="lqd-iconbox-content">WhatsApp, email or call. We make sure that we will be there for all your trouble. Before and After.</p>
+<h3 class="lqd-iconbox-heading">Real<br/>Support </h3> <p class="lqd-iconbox-content">WhatsApp, email or call. You talk to the same team before and after your order.</p>
 </div>
 </div>
 </div>
@@ -430,18 +436,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="800" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper.webp" srcset="/media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper.webp 800w, /media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper-300x300.webp 300w, /media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper-150x150.webp 150w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Men Full Zipper Hoodies" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="800" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper.webp" srcset="/media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper.webp 800w, /media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper-300x300.webp 300w, /media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper-150x150.webp 150w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Men Full Zipper Hoodies</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Men Full Zipper Hoodies</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper.webp"></a>
+<a aria-label="View a larger photo of Custom Men Full Zipper Hoodies" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Mens-Hoodie-Jacket-Men-Heavy-Full-Zipper.webp"></a>
 </div>
 </article>
 </div>
@@ -453,18 +459,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="800" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Custom-Design-Quarter-Zip-Pullover.webp" srcset="/media/2025/11/Custom-Design-Quarter-Zip-Pullover.webp 800w, /media/2025/11/Custom-Design-Quarter-Zip-Pullover-300x300.webp 300w, /media/2025/11/Custom-Design-Quarter-Zip-Pullover-150x150.webp 150w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Design Quarter Zip Pullover" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="800" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Custom-Design-Quarter-Zip-Pullover.webp" srcset="/media/2025/11/Custom-Design-Quarter-Zip-Pullover.webp 800w, /media/2025/11/Custom-Design-Quarter-Zip-Pullover-300x300.webp 300w, /media/2025/11/Custom-Design-Quarter-Zip-Pullover-150x150.webp 150w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Design Quarter Zip Pullover</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Design Quarter Zip Pullover</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Design-Quarter-Zip-Pullover.webp"></a>
+<a aria-label="View a larger photo of Custom Design Quarter Zip Pullover" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Design-Quarter-Zip-Pullover.webp"></a>
 </div>
 </article>
 </div>
@@ -476,18 +482,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.024" decoding="async" height="1000" loading="lazy" src="/media/2025/11/polo_shirt-1024x1000.webp" width="1024"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Polo Shirt" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.024" decoding="async" height="1000" loading="lazy" src="/media/2025/11/polo_shirt-1024x1000.webp" width="1024"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Polo Shirt</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Polo Shirt</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/polo_shirt.webp"></a>
+<a aria-label="View a larger photo of Custom Polo Shirt" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/polo_shirt.webp"></a>
 </div>
 </article>
 </div>
@@ -499,18 +505,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.024" decoding="async" height="1000" loading="lazy" src="/media/2025/11/Recycled-Cotton-Cap-Black-1024x1000.webp" width="1024"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Cotton Cap" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.024" decoding="async" height="1000" loading="lazy" src="/media/2025/11/Recycled-Cotton-Cap-Black-1024x1000.webp" width="1024"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Cotton Cap</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Cotton Cap</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Recycled-Cotton-Cap-Black.webp"></a>
+<a aria-label="View a larger photo of Custom Cotton Cap" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Recycled-Cotton-Cap-Black.webp"></a>
 </div>
 </article>
 </div>
@@ -522,18 +528,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="0.875" decoding="async" height="800" loading="lazy" sizes="(max-width: 700px) 100vw, 700px" src="/media/2025/11/Bucket-Hat-All-Over-Print-Custom.webp" srcset="/media/2025/11/Bucket-Hat-All-Over-Print-Custom.webp 700w, /media/2025/11/Bucket-Hat-All-Over-Print-Custom-263x300.webp 263w" width="700"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Bucket Hat" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="0.875" decoding="async" height="800" loading="lazy" sizes="(max-width: 700px) 100vw, 700px" src="/media/2025/11/Bucket-Hat-All-Over-Print-Custom.webp" srcset="/media/2025/11/Bucket-Hat-All-Over-Print-Custom.webp 700w, /media/2025/11/Bucket-Hat-All-Over-Print-Custom-263x300.webp 263w" width="700"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Bucket Hat</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Bucket Hat</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Bucket-Hat-All-Over-Print-Custom.webp"></a>
+<a aria-label="View a larger photo of Custom Bucket Hat" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Bucket-Hat-All-Over-Print-Custom.webp"></a>
 </div>
 </article>
 </div>
@@ -545,18 +551,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="500" loading="lazy" sizes="(max-width: 500px) 100vw, 500px" src="/media/2025/11/Visor-caps.webp" srcset="/media/2025/11/Visor-caps.webp 500w, /media/2025/11/Visor-caps-300x300.webp 300w, /media/2025/11/Visor-caps-150x150.webp 150w" width="500"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Visor Cap" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="500" loading="lazy" sizes="(max-width: 500px) 100vw, 500px" src="/media/2025/11/Visor-caps.webp" srcset="/media/2025/11/Visor-caps.webp 500w, /media/2025/11/Visor-caps-300x300.webp 300w, /media/2025/11/Visor-caps-150x150.webp 150w" width="500"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Visor Cap</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Visor Cap</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Visor-caps.webp"></a>
+<a aria-label="View a larger photo of Custom Visor Cap" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Visor-caps.webp"></a>
 </div>
 </article>
 </div>
@@ -568,18 +574,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="1000" loading="lazy" sizes="(max-width: 1000px) 100vw, 1000px" src="/media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket.webp" srcset="/media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket.webp 1000w, /media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket-300x300.webp 300w, /media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket-150x150.webp 150w" width="1000"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Leather Sleeve Varsity Jacket" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="1000" loading="lazy" sizes="(max-width: 1000px) 100vw, 1000px" src="/media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket.webp" srcset="/media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket.webp 1000w, /media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket-300x300.webp 300w, /media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket-150x150.webp 150w" width="1000"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Leather Sleeve Varsity Jacket</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Leather Sleeve Varsity Jacket</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket.webp"></a>
+<a aria-label="View a larger photo of Leather Sleeve Varsity Jacket" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Original-design-manufacturer-Wholesale-price-men-Plain-varsity-jacket-custom-logo-baseball-Letterman-varsity-jacket.webp"></a>
 </div>
 </article>
 </div>
@@ -591,18 +597,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.1428571428571" decoding="async" height="700" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets.webp" srcset="/media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets.webp 800w, /media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets-300x263.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Made Bomber Varsity Jackets" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.1428571428571" decoding="async" height="700" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets.webp" srcset="/media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets.webp 800w, /media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets-300x263.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Made Bomber Varsity Jackets</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Made Bomber Varsity Jackets</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets.webp"></a>
+<a aria-label="View a larger photo of Custom Made Bomber Varsity Jackets" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Letterman-Jackets-Varsity-Jackets.webp"></a>
 </div>
 </article>
 </div>
@@ -614,18 +620,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Medical-Scrub-Suit.webp" srcset="/media/2025/11/Medical-Scrub-Suit.webp 400w, /media/2025/11/Medical-Scrub-Suit-300x300.webp 300w, /media/2025/11/Medical-Scrub-Suit-150x150.webp 150w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Medical Scrub Suit" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Medical-Scrub-Suit.webp" srcset="/media/2025/11/Medical-Scrub-Suit.webp 400w, /media/2025/11/Medical-Scrub-Suit-300x300.webp 300w, /media/2025/11/Medical-Scrub-Suit-150x150.webp 150w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Medical Scrub Suit</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Medical Scrub Suit</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Medical-Scrub-Suit.webp"></a>
+<a aria-label="View a larger photo of Medical Scrub Suit" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Medical-Scrub-Suit.webp"></a>
 </div>
 </article>
 </div>
@@ -637,18 +643,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Medical-Doctor-Lab-Coat.webp" srcset="/media/2025/11/Medical-Doctor-Lab-Coat.webp 400w, /media/2025/11/Medical-Doctor-Lab-Coat-300x300.webp 300w, /media/2025/11/Medical-Doctor-Lab-Coat-150x150.webp 150w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Medical Doctor Lab Coat" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Medical-Doctor-Lab-Coat.webp" srcset="/media/2025/11/Medical-Doctor-Lab-Coat.webp 400w, /media/2025/11/Medical-Doctor-Lab-Coat-300x300.webp 300w, /media/2025/11/Medical-Doctor-Lab-Coat-150x150.webp 150w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Medical Doctor Lab Coat</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Medical Doctor Lab Coat</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Medical-Doctor-Lab-Coat.webp"></a>
+<a aria-label="View a larger photo of Medical Doctor Lab Coat" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Medical-Doctor-Lab-Coat.webp"></a>
 </div>
 </article>
 </div>
@@ -660,18 +666,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms.webp" srcset="/media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms.webp 400w, /media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms-300x300.webp 300w, /media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms-150x150.webp 150w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Customize Housekeeping or Staff or Hospitality Uniforms" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms.webp" srcset="/media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms.webp 400w, /media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms-300x300.webp 300w, /media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms-150x150.webp 150w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Customize Housekeeping or Staff or Hospitality Uniforms</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Customize Housekeeping or Staff or Hospitality Uniforms</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms.webp"></a>
+<a aria-label="View a larger photo of Customize Housekeeping or Staff or Hospitality Uniforms" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Customize-Housekeeping-or-Staff-or-or-Hospitality-Uniforms.webp"></a>
 </div>
 </article>
 </div>
@@ -683,18 +689,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt.webp" srcset="/media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt.webp 400w, /media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt-300x300.webp 300w, /media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt-150x150.webp 150w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Security Work Uniform" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt.webp" srcset="/media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt.webp 400w, /media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt-300x300.webp 300w, /media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt-150x150.webp 150w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Security Work Uniform</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Security Work Uniform</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt.webp"></a>
+<a aria-label="View a larger photo of Custom Security Work Uniform" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Customized-Security-Work-Uniform-Full-Sleeve-Shirt.webp"></a>
 </div>
 </article>
 </div>
@@ -706,18 +712,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Custom-Safety-Vest.webp" srcset="/media/2025/11/Custom-Safety-Vest.webp 400w, /media/2025/11/Custom-Safety-Vest-300x300.webp 300w, /media/2025/11/Custom-Safety-Vest-150x150.webp 150w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Safety Vest" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1" decoding="async" height="400" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Custom-Safety-Vest.webp" srcset="/media/2025/11/Custom-Safety-Vest.webp 400w, /media/2025/11/Custom-Safety-Vest-300x300.webp 300w, /media/2025/11/Custom-Safety-Vest-150x150.webp 150w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Safety Vest</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Safety Vest</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Safety-Vest.webp"></a>
+<a aria-label="View a larger photo of Custom Safety Vest" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Safety-Vest.webp"></a>
 </div>
 </article>
 </div>
@@ -729,18 +735,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-4-Color-Economy-Paper.webp" srcset="/media/2025/11/Table-Mat-4-Color-Economy-Paper.webp 800w, /media/2025/11/Table-Mat-4-Color-Economy-Paper-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Table Mat – 4 Color (Economy Paper)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-4-Color-Economy-Paper.webp" srcset="/media/2025/11/Table-Mat-4-Color-Economy-Paper.webp 800w, /media/2025/11/Table-Mat-4-Color-Economy-Paper-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 4 Color (Economy Paper)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 4 Color (Economy Paper)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-4-Color-Economy-Paper.webp"></a>
+<a aria-label="View a larger photo of Table Mat – 4 Color (Economy Paper)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-4-Color-Economy-Paper.webp"></a>
 </div>
 </article>
 </div>
@@ -752,18 +758,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper.webp" srcset="/media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper.webp 800w, /media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Table Mat – 1 or 2 Color (Economy Paper)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper.webp" srcset="/media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper.webp 800w, /media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 1 or 2 Color (Economy Paper)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 1 or 2 Color (Economy Paper)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper.webp"></a>
+<a aria-label="View a larger photo of Table Mat – 1 or 2 Color (Economy Paper)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-1-or-2-Color-Economy-Paper.webp"></a>
 </div>
 </article>
 </div>
@@ -775,18 +781,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-4-Color-Glossy-135gsm.webp" srcset="/media/2025/11/Table-Mat-4-Color-Glossy-135gsm.webp 800w, /media/2025/11/Table-Mat-4-Color-Glossy-135gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Table Mat – 4 Color (Glossy 135 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-4-Color-Glossy-135gsm.webp" srcset="/media/2025/11/Table-Mat-4-Color-Glossy-135gsm.webp 800w, /media/2025/11/Table-Mat-4-Color-Glossy-135gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 4 Color (Glossy 135 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 4 Color (Glossy 135 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-4-Color-Glossy-135gsm.webp"></a>
+<a aria-label="View a larger photo of Table Mat – 4 Color (Glossy 135 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-4-Color-Glossy-135gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -798,18 +804,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm.webp" srcset="/media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm.webp 800w, /media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Table Mat – 1 or 2 Color (Glossy 135 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm.webp" srcset="/media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm.webp 800w, /media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 1 or 2 Color (Glossy 135 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Table Mat – 1 or 2 Color (Glossy 135 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm.webp"></a>
+<a aria-label="View a larger photo of Table Mat – 1 or 2 Color (Glossy 135 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Table-Mat-1-or-2-Color-Glossy-135gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -821,18 +827,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Flyer-Economy-Glossy-paper-170-gsm.webp" srcset="/media/2025/11/Flyer-Economy-Glossy-paper-170-gsm.webp 800w, /media/2025/11/Flyer-Economy-Glossy-paper-170-gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Flyer Economy (Glossy paper 170 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Flyer-Economy-Glossy-paper-170-gsm.webp" srcset="/media/2025/11/Flyer-Economy-Glossy-paper-170-gsm.webp 800w, /media/2025/11/Flyer-Economy-Glossy-paper-170-gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Flyer Economy (Glossy paper 170 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Flyer Economy (Glossy paper 170 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-Economy-Glossy-paper-170-gsm.webp"></a>
+<a aria-label="View a larger photo of Flyer Economy (Glossy paper 170 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-Economy-Glossy-paper-170-gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -844,18 +850,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm.webp" srcset="/media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm.webp 800w, /media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Flyer A6 or A5 or A4 or A3 (Glossy paper 170 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm.webp" srcset="/media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm.webp 800w, /media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Flyer A6 or A5 or A4 or A3 (Glossy paper 170 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Flyer A6 or A5 or A4 or A3 (Glossy paper 170 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm.webp"></a>
+<a aria-label="View a larger photo of Flyer A6 or A5 or A4 or A3 (Glossy paper 170 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-A6-or-A5-or-A4-or-A3-Glossy-paper-170-gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -867,18 +873,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Flyer-Economy-Glossy-paper-115gsm.webp" srcset="/media/2025/11/Flyer-Economy-Glossy-paper-115gsm.webp 800w, /media/2025/11/Flyer-Economy-Glossy-paper-115gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Flyer Economy (Glossy paper 115 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Flyer-Economy-Glossy-paper-115gsm.webp" srcset="/media/2025/11/Flyer-Economy-Glossy-paper-115gsm.webp 800w, /media/2025/11/Flyer-Economy-Glossy-paper-115gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Flyer Economy (Glossy paper 115 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Flyer Economy (Glossy paper 115 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-Economy-Glossy-paper-115gsm.webp"></a>
+<a aria-label="View a larger photo of Flyer Economy (Glossy paper 115 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-Economy-Glossy-paper-115gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -890,18 +896,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm.webp" srcset="/media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm.webp 801w, /media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Flyer B4 or B5 (Glossy paper 170 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm.webp" srcset="/media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm.webp 801w, /media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Flyer B4 or B5 (Glossy paper 170 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Flyer B4 or B5 (Glossy paper 170 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm.webp"></a>
+<a aria-label="View a larger photo of Flyer B4 or B5 (Glossy paper 170 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-B4-or-B5-Glossy-paper-170-gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -913,18 +919,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3305647840532" decoding="async" height="602" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm.webp" srcset="/media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm.webp 801w, /media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Flyer A6 or A5 or A4 or A3 (Glossy paper 200gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3305647840532" decoding="async" height="602" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm.webp" srcset="/media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm.webp 801w, /media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Flyer A6 or A5 or A4 or A3 (Glossy paper 200gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Flyer A6 or A5 or A4 or A3 (Glossy paper 200gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm.webp"></a>
+<a aria-label="View a larger photo of Flyer A6 or A5 or A4 or A3 (Glossy paper 200gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Flyer-Real-Size-Glossy-paper-200gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -936,18 +942,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Brochure-A3-Glossy-paper-135-gsm.webp" srcset="/media/2025/11/Brochure-A3-Glossy-paper-135-gsm.webp 801w, /media/2025/11/Brochure-A3-Glossy-paper-135-gsm-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Brochure A3 (Glossy paper 135 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Brochure-A3-Glossy-paper-135-gsm.webp" srcset="/media/2025/11/Brochure-A3-Glossy-paper-135-gsm.webp 801w, /media/2025/11/Brochure-A3-Glossy-paper-135-gsm-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Brochure A3 (Glossy paper 135 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Brochure A3 (Glossy paper 135 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-A3-Glossy-paper-135-gsm.webp"></a>
+<a aria-label="View a larger photo of Brochure A3 (Glossy paper 135 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-A3-Glossy-paper-135-gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -959,18 +965,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Brochure-A4-Glossy-paper-170gsm.webp" srcset="/media/2025/11/Brochure-A4-Glossy-paper-170gsm.webp 800w, /media/2025/11/Brochure-A4-Glossy-paper-170gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Brochure B4 (Glossy paper 170 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Brochure-A4-Glossy-paper-170gsm.webp" srcset="/media/2025/11/Brochure-A4-Glossy-paper-170gsm.webp 800w, /media/2025/11/Brochure-A4-Glossy-paper-170gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Brochure B4 (Glossy paper 170 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Brochure B4 (Glossy paper 170 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-A4-Glossy-paper-170gsm.webp"></a>
+<a aria-label="View a larger photo of Brochure B4 (Glossy paper 170 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-A4-Glossy-paper-170gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -982,18 +988,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Brochure-B4-Glossy-paper-170gsm.webp" srcset="/media/2025/11/Brochure-B4-Glossy-paper-170gsm.webp 800w, /media/2025/11/Brochure-B4-Glossy-paper-170gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Brochure A4 (Glossy paper 170 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Brochure-B4-Glossy-paper-170gsm.webp" srcset="/media/2025/11/Brochure-B4-Glossy-paper-170gsm.webp 800w, /media/2025/11/Brochure-B4-Glossy-paper-170gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Brochure A4 (Glossy paper 170 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Brochure A4 (Glossy paper 170 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-B4-Glossy-paper-170gsm.webp"></a>
+<a aria-label="View a larger photo of Brochure A4 (Glossy paper 170 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-B4-Glossy-paper-170gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1005,18 +1011,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm.webp" srcset="/media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm.webp 801w, /media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Brochure A4 or A3 (Glossy paper 170 gsm)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm.webp" srcset="/media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm.webp 801w, /media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Brochure A4 or A3 (Glossy paper 170 gsm)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Brochure A4 or A3 (Glossy paper 170 gsm)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm.webp"></a>
+<a aria-label="View a larger photo of Brochure A4 or A3 (Glossy paper 170 gsm)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Brochure-A4-or-A3-Glossy-paper-170gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1028,18 +1034,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm.webp" srcset="/media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm.webp 801w, /media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Die Cut Gold Foil Spot UV Matt Lamination 400 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm.webp" srcset="/media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm.webp 801w, /media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Die Cut Gold Foil Spot UV Matt Lamination 400 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Die Cut Gold Foil Spot UV Matt Lamination 400 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm.webp"></a>
+<a aria-label="View a larger photo of Custom Die Cut Gold Foil Spot UV Matt Lamination 400 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Die-Cut-Gold-Foil-Spot-UV-Matt-Lamination-400-gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1051,18 +1057,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic.webp" srcset="/media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic.webp 801w, /media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Rounded Corner PETT Glossy Lamination 760 mic" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic.webp" srcset="/media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic.webp 801w, /media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Rounded Corner PETT Glossy Lamination 760 mic</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Rounded Corner PETT Glossy Lamination 760 mic</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic.webp"></a>
+<a aria-label="View a larger photo of Rounded Corner PETT Glossy Lamination 760 mic" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Rounded-Corner-PETT-Glossy-Lamination-760mic.webp"></a>
 </div>
 </article>
 </div>
@@ -1074,18 +1080,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm.webp" srcset="/media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm.webp 800w, /media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Custom Die Cut Matt Lamination 400 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm.webp" srcset="/media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm.webp 800w, /media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Custom Die Cut Matt Lamination 400 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Custom Die Cut Matt Lamination 400 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm.webp"></a>
+<a aria-label="View a larger photo of Custom Die Cut Matt Lamination 400 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Custom-Die-Cut-Matt-Lamination-400gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1097,18 +1103,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Gold-Foil-Matt-Lamination-400gsm.webp" srcset="/media/2025/11/Gold-Foil-Matt-Lamination-400gsm.webp 801w, /media/2025/11/Gold-Foil-Matt-Lamination-400gsm-300x225.webp 300w" width="801"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Gold Foil Matt Lamination 400 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3327787021631" decoding="async" height="601" loading="lazy" sizes="(max-width: 801px) 100vw, 801px" src="/media/2025/11/Gold-Foil-Matt-Lamination-400gsm.webp" srcset="/media/2025/11/Gold-Foil-Matt-Lamination-400gsm.webp 801w, /media/2025/11/Gold-Foil-Matt-Lamination-400gsm-300x225.webp 300w" width="801"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Gold Foil Matt Lamination 400 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Gold Foil Matt Lamination 400 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Gold-Foil-Matt-Lamination-400gsm.webp"></a>
+<a aria-label="View a larger photo of Gold Foil Matt Lamination 400 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Gold-Foil-Matt-Lamination-400gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1120,18 +1126,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic.webp" srcset="/media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic.webp 800w, /media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Rounded Corner Spot UV Velvet Lamination 760 mic" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic.webp" srcset="/media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic.webp 800w, /media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Rounded Corner Spot UV Velvet Lamination 760 mic</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Rounded Corner Spot UV Velvet Lamination 760 mic</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic.webp"></a>
+<a aria-label="View a larger photo of Rounded Corner Spot UV Velvet Lamination 760 mic" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Rounded-Corner-Spot-UV-Velvet-Lamination-760mic.webp"></a>
 </div>
 </article>
 </div>
@@ -1143,18 +1149,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm.webp" srcset="/media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm.webp 800w, /media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Rounded Corner Spot UV Matt Lamination 400 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm.webp" srcset="/media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm.webp 800w, /media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Rounded Corner Spot UV Matt Lamination 400 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Rounded Corner Spot UV Matt Lamination 400 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm.webp"></a>
+<a aria-label="View a larger photo of Rounded Corner Spot UV Matt Lamination 400 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Rounded-Corner-Spot-UV-Matt-Lamination-400gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1166,18 +1172,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3341176470588" decoding="async" height="425" loading="lazy" sizes="(max-width: 567px) 100vw, 567px" src="/media/2025/11/Art-Paper-400gsm-Without-Lamination.webp" srcset="/media/2025/11/Art-Paper-400gsm-Without-Lamination.webp 567w, /media/2025/11/Art-Paper-400gsm-Without-Lamination-300x225.webp 300w" width="567"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Art Paper 400 gsm (Without Lamination)" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3341176470588" decoding="async" height="425" loading="lazy" sizes="(max-width: 567px) 100vw, 567px" src="/media/2025/11/Art-Paper-400gsm-Without-Lamination.webp" srcset="/media/2025/11/Art-Paper-400gsm-Without-Lamination.webp 567w, /media/2025/11/Art-Paper-400gsm-Without-Lamination-300x225.webp 300w" width="567"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Art Paper 400 gsm (Without Lamination)</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Art Paper 400 gsm (Without Lamination)</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Art-Paper-400gsm-Without-Lamination.webp"></a>
+<a aria-label="View a larger photo of Art Paper 400 gsm (Without Lamination)" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Art-Paper-400gsm-Without-Lamination.webp"></a>
 </div>
 </article>
 </div>
@@ -1189,18 +1195,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Glossy-Lamination-400gsm.webp" srcset="/media/2025/11/Glossy-Lamination-400gsm.webp 800w, /media/2025/11/Glossy-Lamination-400gsm-300x225.webp 300w" width="800"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Glossy Lamination 400 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="600" loading="lazy" sizes="(max-width: 800px) 100vw, 800px" src="/media/2025/11/Glossy-Lamination-400gsm.webp" srcset="/media/2025/11/Glossy-Lamination-400gsm.webp 800w, /media/2025/11/Glossy-Lamination-400gsm-300x225.webp 300w" width="800"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Glossy Lamination 400 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Glossy Lamination 400 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Glossy-Lamination-400gsm.webp"></a>
+<a aria-label="View a larger photo of Glossy Lamination 400 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Glossy-Lamination-400gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1212,18 +1218,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="300" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Matt-Lamination-400-Gsm.webp" srcset="/media/2025/11/Matt-Lamination-400-Gsm.webp 400w, /media/2025/11/Matt-Lamination-400-Gsm-300x225.webp 300w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Matt Lamination 400 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="300" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/Matt-Lamination-400-Gsm.webp" srcset="/media/2025/11/Matt-Lamination-400-Gsm.webp 400w, /media/2025/11/Matt-Lamination-400-Gsm-300x225.webp 300w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Matt Lamination 400 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Matt Lamination 400 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Matt-Lamination-400-Gsm.webp"></a>
+<a aria-label="View a larger photo of Matt Lamination 400 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/Matt-Lamination-400-Gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1235,18 +1241,18 @@ info@orvalta.com</p> </div>
 <div class="lqd-pf-item-inner">
 <div class="lqd-pf-img overflow-hidden pos-rel">
 <figure>
-<figure class="lqd-overlay"><img alt="" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="300" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/matt-lamination-350-gsm.webp" srcset="/media/2025/11/matt-lamination-350-gsm.webp 400w, /media/2025/11/matt-lamination-350-gsm-300x225.webp 300w" width="400"/></figure> </figure>
+<figure class="lqd-overlay"><img alt="Matt Lamination 350 gsm" class="w-100 h-100 objfit-cover objfit-center wp-post-image" data-aspect="1.3333333333333" decoding="async" height="300" loading="lazy" sizes="(max-width: 400px) 100vw, 400px" src="/media/2025/11/matt-lamination-350-gsm.webp" srcset="/media/2025/11/matt-lamination-350-gsm.webp 400w, /media/2025/11/matt-lamination-350-gsm-300x225.webp 300w" width="400"/></figure> </figure>
 <span class="lqd-pf-overlay-bg lqd-overlay">
 </span>
 </div>
 <div class="lqd-pf-details lqd-overlay d-flex justify-content-end">
 <div class="text-vertical p-4">
-<h2 class="lqd-pf-title mt-0 mb-0 h5">Matt Lamination 350 gsm</h2> <div class="portfolio-summary">
+<h3 class="lqd-pf-title mt-0 mb-0 h5">Matt Lamination 350 gsm</h3> <div class="portfolio-summary">
 <p></p>
 </div>
 </div>
 </div>
-<a class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/matt-lamination-350-gsm.webp"></a>
+<a aria-label="View a larger photo of Matt Lamination 350 gsm" class="lqd-overlay lqd-pf-overlay-link fresco lqd-cc-label-trigger" data-cc-icon-color="" data-fresco-group="0b7b48b" href="/media/2025/11/matt-lamination-350-gsm.webp"></a>
 </div>
 </article>
 </div>
@@ -1404,64 +1410,19 @@ SERVED</h6> </div>
 <div class="elementor-element elementor-element-2f0c348 elementor-widget__width-inherit elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="2f0c348" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-dbce24">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> <span class="lqd-adv-txt-item elementor-repeater-item-d8239fb">Request A </span><span class="lqd-adv-txt-item elementor-repeater-item-275459f">Callback</span></h2> </div>
+<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> <span class="lqd-adv-txt-item elementor-repeater-item-d8239fb">Get a </span><span class="lqd-adv-txt-item elementor-repeater-item-275459f">Quote</span></h2> </div>
 </div>
 </div>
 <div class="elementor-element elementor-element-fc834ae elementor-widget__width-initial elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="fc834ae" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-8d401d">
-<p class="ld-fh-element d-inline-block pos-rel lqd-highlight-classic lqd-highlight-grow-left p"> Drop your number and message and we will call you back...</p> </div>
+<p class="ld-fh-element d-inline-block pos-rel lqd-highlight-classic lqd-highlight-grow-left p"> Tell us what you need and how many. We reply by phone, WhatsApp or email.</p> </div>
 </div>
 </div>
 <div class="elementor-element elementor-element-e7a4650 elementor-widget elementor-widget-ld_cf722" data-e-type="widget" data-element_type="widget" data-id="e7a4650" data-widget_type="ld_cf722.default">
 <div class="elementor-widget-container">
 <div class="lqd-contact-form">
-<div class="wpcf7 no-js" data-wpcf7-id="8450" dir="ltr" id="wpcf7-f8450-p169-o1" lang="en-US">
-<div class="screen-reader-response"><p aria-atomic="true" aria-live="polite" role="status"></p> <ul></ul></div>
-<form action="/contact.php" aria-label="Contact form" class="wpcf7-form init" data-contact-form="" method="post"><input aria-hidden="true" autocomplete="off" class="hp-field" name="website" tabindex="-1" type="text"/>
-
-<div class="row">
-<div class="col-md-6">
-<p style="margin: 0; color: rgba(0 0 0 / 0.3); font-size: 12px;">Your name
-		</p>
-<p><span class="wpcf7-form-control-wrap" data-name="your-name"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" maxlength="400" name="your-name" placeholder="Full name" size="40" type="text" value=""/></span>
-</p>
-</div>
-<div class="col-md-6">
-<p style="margin: 0; color: rgba(0 0 0 / 0.3); font-size: 12px;">Email address
-		</p>
-<p><span class="wpcf7-form-control-wrap" data-name="your-email"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" maxlength="400" name="your-email" placeholder="Email Address" size="40" type="email" value=""/></span>
-</p>
-</div>
-<div class="col-md-6">
-<p style="margin: 0; color: rgba(0 0 0 / 0.3); font-size: 12px;">(Optional)
-		</p>
-<p><span class="wpcf7-form-control-wrap" data-name="your-phone"><input aria-invalid="false" class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel" maxlength="400" name="your-phone" placeholder="Phone number" size="40" type="tel" value=""/></span>
-</p>
-</div>
-<div class="col-md-6">
-<p style="margin: 0; color: rgba(0 0 0 / 0.3); font-size: 12px;">Subject
-		</p>
-<p><span class="wpcf7-form-control-wrap" data-name="your-subject"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" maxlength="400" name="your-subject" placeholder="New Project" size="40" type="text" value=""/></span>
-</p>
-</div>
-<div class="col-xs-12">
-<p style="margin: 0; color: rgba(0 0 0 / 0.3); font-size: 12px;">Your message
-		</p>
-<p><span class="wpcf7-form-control-wrap" data-name="your-message"><textarea aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-textarea wpcf7-validates-as-required" cols="10" maxlength="2000" name="your-message" placeholder="Tell us about your project" rows="4"></textarea></span>
-</p>
-</div>
-<div class="col-xs-12">
-<p><span class="wpcf7-form-control-wrap" data-name="acceptance-666"><span class="wpcf7-form-control wpcf7-acceptance optional"><span class="wpcf7-list-item"><label><input aria-invalid="false" name="acceptance-666" type="checkbox" value="1"/><span class="wpcf7-list-item-label">I am bound by the terms of the Service I accept Privacy Policy</span></label></span></span></span>
-</p>
-</div>
-<div class="col-xs-12">
-<p><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Send message"/>
-</p>
-</div>
-</div><div aria-hidden="true" class="wpcf7-response-output"></div>
-</form>
-</div>
+<QuoteForm />
 </div>
 </div>
 </div>
@@ -1472,12 +1433,12 @@ SERVED</h6> </div>
 </div>
 <div class="elementor-element elementor-element-71b6c7e elementor-widget elementor-widget-ld_template" data-e-type="widget" data-element_type="widget" data-id="71b6c7e" data-widget_type="ld_template.default">
 <div class="elementor-widget-container">
-<style is:inline id="elementor-post-7997">.elementor-7997 .elementor-element.elementor-element-809fa18{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--gap:0px 0px;--row-gap:0px;--column-gap:0px;--flex-wrap:wrap;--overlay-opacity:0.02;--padding-top:90px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-7997 .elementor-element.elementor-element-809fa18:not(.elementor-motion-effects-element-type-background), .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:#383838;}.elementor-7997 .elementor-element.elementor-element-809fa18::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-color:#1F1F1F;background-image:url("/media/2022/03/modalbg.svg");--background-overlay:'';background-repeat:repeat;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--display:flex;}.elementor-7997 .elementor-element.elementor-element-2999307{margin:0px 0px calc(var(--kit-widget-spacing, 0px) + 30px) 0px;text-align:start;}.elementor-7997 .elementor-element.elementor-element-4993b45 > .elementor-widget-container{margin:0px 0px 30px 0px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element a{color:#FFFFFF7A;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element{font-size:14px;line-height:25px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-590e67f{--grid-template-columns:repeat(0, auto);text-align:left;--icon-size:14px;--grid-column-gap:14px;--grid-row-gap:0px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon{background-color:#00000000;--icon-padding:1.3em;border-style:solid;border-width:1px 1px 1px 1px;border-color:#FFFFFF2E;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon i{color:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon svg{fill:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-icon{border-radius:99px 99px 99px 99px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover{background-color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover i{color:#000000;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover svg{fill:#000000;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--display:flex;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element{font-size:18px;font-weight:500;margin:0px 0px 45px 0px;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element{font-size:18px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-e617f61 > .elementor-widget-container{padding:20px 0px 0px 0px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input{font-size:14px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf p{margin-bottom:20px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .submit-icon{font-size:17px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld_sf_response h4{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"], .ld-sf input[type="text"]{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"]:focus, .ld-sf input[type="text"]:focus{color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit:hover{color:#000000;background:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--display:flex;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-custom-menu > ul > li:not(:last-child){margin-bottom:10px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 ul > li > a{font-size:16px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a{color:#FFFFFF7A;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a:hover, .elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu li.is-active > a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:center;--gap:10px 10px;--row-gap:10px;--column-gap:10px;border-style:solid;--border-style:solid;border-width:1px 0px 0px 0px;--border-top-width:1px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;border-color:#FFFFFF1F;--border-color:#FFFFFF1F;--margin-top:80px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:40px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:right;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element a{color:#FFFFFF7A;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner{bottom:0em;left:0em;}@media(max-width:1024px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:90px;--padding-bottom:0px;--padding-left:40px;--padding-right:40px;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}}@media(max-width:767px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:60px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-7997 .elementor-element.elementor-element-590e67f{text-align:center;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:50%;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--justify-content:center;--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:center;}}@media(min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:30%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:30%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:18%;}}@media(max-width:1024px) and (min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:100%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:33.3%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:33.3%;}}</style><style is:inline>.elementor-7997 .elementor-element.elementor-element-809fa18{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--gap:0px 0px;--row-gap:0px;--column-gap:0px;--flex-wrap:wrap;--overlay-opacity:0.02;--padding-top:90px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-7997 .elementor-element.elementor-element-809fa18:not(.elementor-motion-effects-element-type-background), .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:#383838;}.elementor-7997 .elementor-element.elementor-element-809fa18::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-color:#1F1F1F;background-image:url("/media/2022/03/modalbg.svg");--background-overlay:'';background-repeat:repeat;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--display:flex;}.elementor-7997 .elementor-element.elementor-element-2999307{margin:0px 0px calc(var(--kit-widget-spacing, 0px) + 30px) 0px;text-align:start;}.elementor-7997 .elementor-element.elementor-element-4993b45 > .elementor-widget-container{margin:0px 0px 30px 0px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element a{color:#FFFFFF7A;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element{font-size:14px;line-height:25px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-590e67f{--grid-template-columns:repeat(0, auto);text-align:left;--icon-size:14px;--grid-column-gap:14px;--grid-row-gap:0px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon{background-color:#00000000;--icon-padding:1.3em;border-style:solid;border-width:1px 1px 1px 1px;border-color:#FFFFFF2E;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon i{color:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon svg{fill:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-icon{border-radius:99px 99px 99px 99px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover{background-color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover i{color:#000000;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover svg{fill:#000000;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--display:flex;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element{font-size:18px;font-weight:500;margin:0px 0px 45px 0px;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element{font-size:18px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-e617f61 > .elementor-widget-container{padding:20px 0px 0px 0px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input{font-size:14px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf p{margin-bottom:20px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .submit-icon{font-size:17px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld_sf_response h4{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"], .ld-sf input[type="text"]{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"]:focus, .ld-sf input[type="text"]:focus{color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit:hover{color:#000000;background:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--display:flex;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-custom-menu > ul > li:not(:last-child){margin-bottom:10px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 ul > li > a{font-size:16px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a{color:#FFFFFF7A;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a:hover, .elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu li.is-active > a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:center;--gap:10px 10px;--row-gap:10px;--column-gap:10px;border-style:solid;--border-style:solid;border-width:1px 0px 0px 0px;--border-top-width:1px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;border-color:#FFFFFF1F;--border-color:#FFFFFF1F;--margin-top:80px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:40px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:right;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element a{color:#FFFFFF7A;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner{bottom:0em;left:0em;}@media(max-width:1024px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:90px;--padding-bottom:0px;--padding-left:40px;--padding-right:40px;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}}@media(max-width:767px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:60px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-7997 .elementor-element.elementor-element-590e67f{text-align:center;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:50%;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--justify-content:center;--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:center;}}@media(min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:30%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:30%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:18%;}}@media(max-width:1024px) and (min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:100%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:33.3%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:33.3%;}}</style> <div class="elementor elementor-7997" data-elementor-id="7997" data-elementor-type="container">
+<style is:inline id="elementor-post-7997">.elementor-7997 .elementor-element.elementor-element-809fa18{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--gap:0px 0px;--row-gap:0px;--column-gap:0px;--flex-wrap:wrap;--overlay-opacity:0.02;--padding-top:90px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-7997 .elementor-element.elementor-element-809fa18:not(.elementor-motion-effects-element-type-background), .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:#383838;}.elementor-7997 .elementor-element.elementor-element-809fa18::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-color:#1F1F1F;background-image:url("/media/2022/03/modalbg.svg");--background-overlay:'';background-repeat:repeat;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--display:flex;}.elementor-7997 .elementor-element.elementor-element-2999307{margin:0px 0px calc(var(--kit-widget-spacing, 0px) + 30px) 0px;text-align:start;}.elementor-7997 .elementor-element.elementor-element-4993b45 > .elementor-widget-container{margin:0px 0px 30px 0px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element a{color:#FFFFFFB8;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element{font-size:14px;line-height:25px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-590e67f{--grid-template-columns:repeat(0, auto);text-align:left;--icon-size:14px;--grid-column-gap:14px;--grid-row-gap:0px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon{background-color:#00000000;--icon-padding:1.3em;border-style:solid;border-width:1px 1px 1px 1px;border-color:#FFFFFF2E;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon i{color:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon svg{fill:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-icon{border-radius:99px 99px 99px 99px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover{background-color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover i{color:#000000;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover svg{fill:#000000;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--display:flex;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element{font-size:18px;font-weight:500;margin:0px 0px 45px 0px;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element{font-size:18px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-e617f61 > .elementor-widget-container{padding:20px 0px 0px 0px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input{font-size:14px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf p{margin-bottom:20px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .submit-icon{font-size:17px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld_sf_response h4{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"], .ld-sf input[type="text"]{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"]:focus, .ld-sf input[type="text"]:focus{color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit:hover{color:#000000;background:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--display:flex;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-custom-menu > ul > li:not(:last-child){margin-bottom:10px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 ul > li > a{font-size:16px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a{color:#FFFFFFB8;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a:hover, .elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu li.is-active > a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:center;--gap:10px 10px;--row-gap:10px;--column-gap:10px;border-style:solid;--border-style:solid;border-width:1px 0px 0px 0px;--border-top-width:1px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;border-color:#FFFFFF1F;--border-color:#FFFFFF1F;--margin-top:80px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:40px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:right;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element a{color:#FFFFFFB8;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner{bottom:0em;left:0em;}@media(max-width:1024px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:90px;--padding-bottom:0px;--padding-left:40px;--padding-right:40px;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}}@media(max-width:767px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:60px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-7997 .elementor-element.elementor-element-590e67f{text-align:center;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:50%;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--justify-content:center;--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:center;}}@media(min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:30%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:30%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:18%;}}@media(max-width:1024px) and (min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:100%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:33.3%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:33.3%;}}</style><style is:inline>.elementor-7997 .elementor-element.elementor-element-809fa18{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--gap:0px 0px;--row-gap:0px;--column-gap:0px;--flex-wrap:wrap;--overlay-opacity:0.02;--padding-top:90px;--padding-bottom:10px;--padding-left:10px;--padding-right:10px;}.elementor-7997 .elementor-element.elementor-element-809fa18:not(.elementor-motion-effects-element-type-background), .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:#383838;}.elementor-7997 .elementor-element.elementor-element-809fa18::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-video-container::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .e-con-inner > .elementor-background-slideshow::before, .elementor-7997 .elementor-element.elementor-element-809fa18 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-color:#1F1F1F;background-image:url("/media/2022/03/modalbg.svg");--background-overlay:'';background-repeat:repeat;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--display:flex;}.elementor-7997 .elementor-element.elementor-element-2999307{margin:0px 0px calc(var(--kit-widget-spacing, 0px) + 30px) 0px;text-align:start;}.elementor-7997 .elementor-element.elementor-element-4993b45 > .elementor-widget-container{margin:0px 0px 30px 0px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element a{color:#FFFFFFB8;}.elementor-7997 .elementor-element.elementor-element-4993b45 .ld-fh-element{font-size:14px;line-height:25px;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4993b45 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-590e67f{--grid-template-columns:repeat(0, auto);text-align:left;--icon-size:14px;--grid-column-gap:14px;--grid-row-gap:0px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon{background-color:#00000000;--icon-padding:1.3em;border-style:solid;border-width:1px 1px 1px 1px;border-color:#FFFFFF2E;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon i{color:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon svg{fill:#FFFFFFA6;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-icon{border-radius:99px 99px 99px 99px;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover{background-color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover i{color:#000000;}.elementor-7997 .elementor-element.elementor-element-590e67f .elementor-social-icon:hover svg{fill:#000000;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--display:flex;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-4b63c12 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-2b7b651 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-701315c .ld-fh-element{font-size:18px;font-weight:500;margin:0px 0px 45px 0px;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-701315c .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element a{color:#7F7D7D;}.elementor-7997 .elementor-element.elementor-element-d7eedea .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-d7eedea .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .ld-fh-element{font-size:18px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-91df8e5 .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-e617f61 > .elementor-widget-container{padding:20px 0px 0px 0px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input{font-size:14px;font-weight:500;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf p{margin-bottom:20px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .submit-icon{font-size:17px;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld_sf_response h4{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"], .ld-sf input[type="text"]{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf input[type="email"]:focus, .ld-sf input[type="text"]:focus{color:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit{color:#FFFFFF;border-color:#FFFFFF1F;}.elementor-7997 .elementor-element.elementor-element-e617f61 .ld-sf button.ld_sf_submit:hover{color:#000000;background:#FFFFFF;border-color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--display:flex;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-240e27b .ld-fh-element{font-weight:500;text-transform:uppercase;margin:0px 0px 42px 0px;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-240e27b .lqd-highlight-inner{bottom:0em;left:0em;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-custom-menu > ul > li:not(:last-child){margin-bottom:10px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 ul > li > a{font-size:16px;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a{color:#FFFFFFB8;}.elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu > ul > li > a:hover, .elementor-7997 .elementor-element.elementor-element-45d8da2 .lqd-fancy-menu li.is-active > a{color:#FFFFFF;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:center;--gap:10px 10px;--row-gap:10px;--column-gap:10px;border-style:solid;--border-style:solid;border-width:1px 0px 0px 0px;--border-top-width:1px;--border-right-width:0px;--border-bottom-width:0px;--border-left-width:0px;border-color:#FFFFFF1F;--border-color:#FFFFFF1F;--margin-top:80px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:40px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:right;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element, .elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element a{color:#FFFFFFB8;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fh-element{font-size:14px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner, .elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner .lqd-highlight-brush-svg{height:0.275em;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .lqd-highlight-inner{bottom:0em;left:0em;}@media(max-width:1024px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:90px;--padding-bottom:0px;--padding-left:40px;--padding-right:40px;}.elementor-7997 .elementor-element.elementor-element-6aa9978{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}}@media(max-width:767px){.elementor-7997 .elementor-element.elementor-element-809fa18{--padding-top:60px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-7997 .elementor-element.elementor-element-590e67f{text-align:center;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--margin-top:0px;--margin-bottom:40px;--margin-left:0px;--margin-right:0px;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:50%;}.elementor-7997 .elementor-element.elementor-element-3c8a52e{--justify-content:center;--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-7997 .elementor-element.elementor-element-a01cbaf .ld-fancy-heading{text-align:center;}}@media(min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:30%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:30%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:18%;}}@media(max-width:1024px) and (min-width:768px){.elementor-7997 .elementor-element.elementor-element-6aa9978{--width:100%;}.elementor-7997 .elementor-element.elementor-element-32e0ce2{--width:33.3%;}.elementor-7997 .elementor-element.elementor-element-5f58ccf{--width:33.3%;}}</style> <div class="elementor elementor-7997" data-elementor-id="7997" data-elementor-type="container">
 <div class="elementor-element elementor-element-809fa18 e-flex e-con-boxed e-con e-parent" data-e-type="container" data-element_type="container" data-id="809fa18" data-settings='{"background_background":"classic"}'>
 <div class="e-con-inner">
 <div class="elementor-element elementor-element-6aa9978 e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="6aa9978">
 <div class="elementor-element elementor-element-2999307 elementor-widget elementor-widget-image" data-e-type="widget" data-element_type="widget" data-id="2999307" data-widget_type="image.default">
-<img alt="" class="attachment-full size-full wp-image-10066" data-aspect="1" decoding="async" height="150" loading="lazy" src="/media/2022/03/orv-org-150.png" width="150"/> </div>
+<img alt="Orvalta" class="attachment-full size-full wp-image-10066" data-aspect="1" decoding="async" height="150" loading="lazy" src="/media/2022/03/orv-org-150.png" width="150"/> </div>
 <div class="elementor-element elementor-element-4993b45 elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="4993b45" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-304696">
@@ -1563,8 +1524,8 @@ SERVED</h6> </div>
 <ul class="reset-ul" id="45d8da2"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-10341"><a href="/">Home</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10014"><a href="/about-us/">Inside Orvalta</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10465"><a href="/products/">All Products</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10757"><a href="/case-study/">Case Studies</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10015"><a href="/contact-orvalta/">Contact Us</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/privacy-policy/">Privacy Policy</a></li>
 </ul> </div>
 </div>
 </div>
