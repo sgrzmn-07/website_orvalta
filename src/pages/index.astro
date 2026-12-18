@@ -1,9 +1,11 @@
 ---
 import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../site.config';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Orvalta, I'd like a quote.")}`;
 import Base from '../layouts/Base.astro';
 import pageCss from '../styles/pages/home.css?raw';
 ---
-<Base title="Orvalta | Custom Uniforms, Printing & Branding in the UAE" description="Staff uniforms, custom apparel, business printing, packaging and event branding for UAE businesses. Get a quote from Orvalta on WhatsApp or by email." bodyClass="home wp-singular page-template-default page page-id-169 wp-embed-responsive wp-theme-archub sidebar-widgets-outline page-scheme-light lazyload-enabled elementor-default elementor-kit-37 elementor-page elementor-page-169" pageCss={pageCss}>
+<Base preloadImage="/media/2023/02/slider-01.webp" title="Orvalta | Custom Uniforms, Printing & Branding in the UAE" description="Staff uniforms, custom apparel, business printing, packaging and event branding for UAE businesses. Get a quote from Orvalta on WhatsApp or by email." bodyClass="home wp-singular page-template-default page page-id-169 wp-embed-responsive wp-theme-archub sidebar-widgets-outline page-scheme-light lazyload-enabled elementor-default elementor-kit-37 elementor-page elementor-page-169" pageCss={pageCss}>
 <main class="content" id="lqd-site-content">
 <div class="container" id="lqd-contents-wrap">
 <div class="elementor elementor-169" data-elementor-id="169" data-elementor-type="wp-page">
@@ -183,6 +185,11 @@ info@orvalta.com</p> </div>
 </div>
 <div class="elementor-element elementor-element-8a7cbdc e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="8a7cbdc" data-settings='{"background_background":"classic"}'>
 <div class="elementor-element elementor-element-f29119a e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="f29119a">
+<div class="orv-hero">
+<h1 class="orv-hero-title">Uniforms, printing and branding for UAE businesses</h1>
+<p class="orv-hero-sub">Staff uniforms, custom apparel, business printing and event branding, made to your brand.</p>
+<p class="orv-hero-cta"><a class="orv-btn orv-btn-wa" href={wa} target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="orv-btn orv-btn-ghost" href="/media/2025/12/orvalta-company-profile-26-27.pdf" target="_blank" rel="noopener">Download catalog <span class="screen-reader-text">(PDF)</span></a></p>
+</div>
 <div class="elementor-element elementor-element-866d21d elementor-widget elementor-widget-ld_carousel" data-e-type="widget" data-element_type="widget" data-id="866d21d" data-widget_type="ld_carousel.default">
 <div class="elementor-widget-container">
 <div class="carousel-container pos-rel carousel-nav-left carousel-nav-size-default carousel-nav-shaped carousel-nav-solid carousel-nav-square carousel-nav-left carousel-nav-floated no carousel-dots-mobile-inside carousel-dots-mobile-center">
@@ -198,7 +205,7 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-77aa674a elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="77aa674a" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-7d42e0">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> BUILD IMPACT </h2> </div>
+<p class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2 orv-slide-caption" aria-hidden="true"> BUILD IMPACT </p> </div>
 </div>
 </div>
 </div>
@@ -216,7 +223,7 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-1c2df5d9 elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="1c2df5d9" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-91633a">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> CLEAR &amp; PRECISE</h2> </div>
+<p class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2 orv-slide-caption" aria-hidden="true"> CLEAR &amp; PRECISE</p> </div>
 </div>
 </div>
 </div>
@@ -234,7 +241,7 @@ info@orvalta.com</p> </div>
 <div class="elementor-element elementor-element-5e44bad3 elementor-widget elementor-widget-hub_fancy_heading" data-e-type="widget" data-element_type="widget" data-id="5e44bad3" data-widget_type="hub_fancy_heading.default">
 <div class="elementor-widget-container">
 <div class="ld-fancy-heading pos-rel" id="ld-fh-765dc8">
-<h2 class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2"> LIVING BRAND</h2> </div>
+<p class="ld-fh-element d-inline-block pos-rel elementor-heading-title lqd-highlight-classic lqd-highlight-grow-left h2 orv-slide-caption" aria-hidden="true"> LIVING BRAND</p> </div>
 </div>
 </div>
 </div>

@@ -13,12 +13,14 @@ export function initCookieNotice() {
     return;
   }
   requestAnimationFrame(() => box.classList.add('lqd-gdpr-ready', 'lqd-gdpr-visible'));
+  document.body.classList.add('orv-cookie-open');
   box.querySelector('.lqd-gdpr-accept')?.addEventListener('click', (e) => {
     e.preventDefault();
     try {
       localStorage.setItem(KEY, '1');
     } catch {}
     box.classList.remove('lqd-gdpr-visible');
+    document.body.classList.remove('orv-cookie-open');
     box.style.transition = 'opacity .4s'; box.style.opacity = '0';
     setTimeout(() => box.remove(), 600);
   });
