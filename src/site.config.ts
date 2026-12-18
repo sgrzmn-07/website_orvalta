@@ -1,0 +1,15 @@
+// Site-wide settings. Edit here rather than in page markup.
+export const site = {
+  name: 'Orvalta',
+  url: 'https://orvalta.com',
+  description:
+    'Orvalta is a UAE printing and uniform company: custom apparel, staff uniforms, business cards, flyers, brochures, packaging and event branding.',
+  ogImage: '/media/2025/10/orvalta-website-3.webp',
+  email: 'info@orvalta.com',
+  phone: '+971 545 89 3747',
+  // WhatsApp number in international format, digits only.
+  whatsapp: '971545893747',
+  whatsappMessage: 'Hello, I’d like to make an enquiry regarding your services.',
+  gtmId: 'GTM-KRN7N3PQ',
+  gaId: 'GT-MJM4Z9XB',
+};

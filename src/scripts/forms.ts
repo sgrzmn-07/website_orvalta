@@ -1,0 +1,67 @@
+// Callback / contact forms: post to /contact.php (sends mail from the cPanel host).
+export function initForms() {
+  document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((form) => {
+    const wrap = form.closest('.wpcf7');
+    const output = form.querySelector<HTMLElement>('.wpcf7-response-output');
+    const submit = form.querySelector<HTMLInputElement | HTMLButtonElement>('[type="submit"]');
+    const setState = (state: 'init' | 'submitting' | 'sent' | 'failed' | 'invalid', msg = '') => {
+      form.classList.remove('init', 'submitting', 'sent', 'failed', 'invalid');
+      form.classList.add(state);
+      form.setAttribute('data-status', state);
+      if (output) {
+        output.textContent = msg;
+        output.setAttribute('aria-hidden', msg ? 'false' : 'true');
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.querySelectorAll('.wpcf7-not-valid-tip').forEach((n) => n.remove());
+      form.querySelectorAll('.wpcf7-not-valid').forEach((n) => n.classList.remove('wpcf7-not-valid'));
+
+      let valid = true;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[aria-required="true"], [required]').forEach((f) => {
+        const empty = f.type === 'checkbox' ? !(f as HTMLInputElement).checked : !f.value.trim();
+        const badEmail = f.type === 'email' && f.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value);
+        if (empty || badEmail) {
+          valid = false;
+          f.classList.add('wpcf7-not-valid');
+          const tip = document.createElement('span');
+          tip.className = 'wpcf7-not-valid-tip';
+          tip.textContent = badEmail ? 'Please enter a valid email address.' : 'Please fill out this field.';
+          f.closest('.wpcf7-form-control-wrap')?.appendChild(tip);
+        }
+      });
+      const accept = form.querySelector<HTMLInputElement>('input[type="checkbox"][name^="acceptance"]');
+      if (accept && !accept.checked) valid = false;
+      if (!valid) {
+        setState('invalid', 'One or more fields have an error. Please check and try again.');
+        return;
+      }
+
+      setState('submitting');
+      if (submit) submit.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          setState('sent', data.message || 'Thank you for your message. We will call you back soon.');
+          form.reset();
+          (window as any).dataLayer?.push({ event: 'contact_form_submit' });
+        } else {
+          setState('failed', data.message || 'There was an error trying to send your message. Please try again later.');
+        }
+      } catch {
+        setState('failed', 'There was an error trying to send your message. Please try again later.');
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
+    wrap?.classList.remove('no-js');
+    wrap?.classList.add('js');
+  });
+}
