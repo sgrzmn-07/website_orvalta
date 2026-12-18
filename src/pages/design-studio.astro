@@ -1,0 +1,232 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { garments, methods, views, quantityTiers } from '../data/studio';
+import { site } from '../site.config';
+
+const g = garments[0];
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I have a question about the Orvalta Design Studio.')}`;
+---
+<StudioLayout title="Design Studio | Orvalta" description="Design your own branded T-shirts online. Pick the colour and fabric, choose DTF print or embroidery, place your logo and see the price instantly.">
+  <header class="st-header">
+    <a class="st-brand" href="/" aria-label="Orvalta home">
+      <img src="/media/2022/03/orv-org-150-red.png" alt="Orvalta" width="110" height="34" />
+      <span class="st-brand-tag">Design Studio</span>
+    </a>
+    <nav class="st-nav" aria-label="Studio">
+      <a href="/products/">Products</a>
+      <a href="/contact-orvalta/">Contact</a>
+      <button class="st-cart-btn" type="button" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span class="st-cart-count" data-cart-count hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="st-preview-banner" role="note">
+    <strong>Preview.</strong> Prices, colours and fabrics are sample data, and checkout is not live yet.
+  </div>
+
+  <section class="st-hero">
+    <p class="st-eyebrow">New at Orvalta</p>
+    <h1>Design it. <span>Wear it.</span></h1>
+    <p class="st-hero-sub">Build your team’s shirt in minutes. Upload your logo, place it anywhere, and see the price as you go.</p>
+  </section>
+
+  <main class="st-studio" id="studio">
+    <!-- Live preview -->
+    <section class="st-stage-wrap" aria-label="Live preview">
+      <div class="st-stage" data-stage>
+        <svg class="st-svg" data-svg viewBox="0 0 400 480" role="img" aria-label="T-shirt preview"></svg>
+        <div class="st-stage-hint" data-hint>Upload a logo to start, then drag it into place.</div>
+      </div>
+      <div class="st-views" role="tablist" aria-label="Garment side">
+        {views.map((v, i) => (
+          <button type="button" role="tab" class="st-view-btn" data-view={v.id} aria-selected={i === 0 ? 'true' : 'false'}>
+            <span class="st-view-thumb" data-view-thumb={v.id}></span>
+            <span>{v.label}</span>
+            <span class="st-view-dot" data-view-dot={v.id} hidden></span>
+          </button>
+        ))}
+      </div>
+
+      <div class="st-toolbar" data-toolbar hidden>
+        <span class="st-size-readout" data-size-readout></span>
+        <button type="button" data-act="center" title="Centre on the garment">Centre</button>
+        <button type="button" data-act="smaller" aria-label="Make smaller">−</button>
+        <button type="button" data-act="bigger" aria-label="Make bigger">+</button>
+        <button type="button" data-act="rotate" title="Rotate 15°">⟳</button>
+        <button type="button" data-act="dup" title="Copy to another side">Copy to…</button>
+        <button type="button" class="st-danger" data-act="delete" aria-label="Remove">Remove</button>
+      </div>
+      <p class="st-warning" data-warning hidden></p>
+    </section>
+
+    <!-- Options -->
+    <section class="st-panel" aria-label="Options">
+      <div class="st-product-head">
+        <h2>{g.name}</h2>
+        <p>from <strong data-from-price>AED {g.basePrice}</strong> a piece</p>
+      </div>
+
+      <div class="st-step">
+        <h3><span>1</span> Colour <em data-colour-name>{g.colours[0].name}</em></h3>
+        <div class="st-swatches" role="radiogroup" aria-label="Colour">
+          {g.colours.map((c, i) => (
+            <button type="button" role="radio" class="st-swatch" style={`--sw:${c.hex}`} data-colour={c.hex} data-name={c.name} aria-checked={i === 0 ? 'true' : 'false'} aria-label={c.name} title={c.name}></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="st-step">
+        <h3><span>2</span> Fabric</h3>
+        <div class="st-cards st-cards-2" role="radiogroup" aria-label="Fabric">
+          {g.fabrics.map((f, i) => (
+            <label class="st-card">
+              <input type="radio" name="fabric" value={f.id} checked={i === 0} />
+              <span class="st-card-title">{f.name}</span>
+              <span class="st-card-note">{f.note}</span>
+              <span class="st-card-price">{f.surcharge ? `+ AED ${f.surcharge}` : 'Included'}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="st-step">
+        <h3><span>3</span> Decoration</h3>
+        <div class="st-cards st-cards-2" role="radiogroup" aria-label="Decoration method">
+          {Object.values(methods).map((m, i) => (
+            <label class="st-card st-card-method">
+              <input type="radio" name="method" value={m.id} checked={i === 0} />
+              <span class={`st-method-icon st-method-${m.id}`} aria-hidden="true"></span>
+              <span class="st-card-title">{m.name}</span>
+              <span class="st-card-note">{m.tagline}</span>
+              <span class="st-card-price">Min {m.minQty} pcs · up to {m.maxWidthCm} cm wide</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="st-step">
+        <h3><span>4</span> Your artwork <em data-art-side>on the front</em></h3>
+        <div class="st-upload" data-dropzone>
+          <input type="file" id="st-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-file hidden />
+          <label for="st-file" class="st-upload-btn">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Upload logo
+          </label>
+          <span class="st-upload-note">PNG, JPG, SVG or WEBP. Drop a file here too.</span>
+        </div>
+        <div class="st-text-add">
+          <input type="text" maxlength="40" placeholder="Or add text, e.g. your team name" data-text-input aria-label="Text to add" />
+          <select data-text-font aria-label="Font">
+            <option value="Outfit">Modern</option>
+            <option value="'Barlow Condensed'">Condensed</option>
+            <option value="Georgia, serif">Classic</option>
+            <option value="'Brush Script MT', cursive">Script</option>
+          </select>
+          <input type="color" value="#ffffff" data-text-colour aria-label="Text colour" />
+          <button type="button" data-add-text>Add</button>
+        </div>
+        <label class="st-check" data-bg-wrap hidden>
+          <input type="checkbox" data-remove-bg />
+          Remove white background from this logo
+        </label>
+        <ul class="st-layers" data-layers></ul>
+      </div>
+
+      <div class="st-step">
+        <h3><span>5</span> Sizes and quantities</h3>
+        <div class="st-sizes">
+          {g.sizes.map((s) => (
+            <label class="st-size">
+              <span>{s}</span>
+              <input type="number" inputmode="numeric" min="0" max="5000" value="0" data-size={s} aria-label={`Quantity in size ${s}`} />
+            </label>
+          ))}
+        </div>
+        <div class="st-tiers" aria-label="Quantity discounts">
+          {quantityTiers.filter((t) => t.discount > 0).map((t) => (
+            <span class="st-tier" data-tier={t.min}>{t.min}+ <b>−{Math.round(t.discount * 100)}%</b></span>
+          ))}
+        </div>
+      </div>
+
+      <div class="st-summary" data-summary>
+        <dl class="st-lines" data-lines></dl>
+        <div class="st-total">
+          <div>
+            <span class="st-total-label">Total incl. VAT</span>
+            <strong data-total>AED 0.00</strong>
+            <span class="st-unit" data-unit></span>
+          </div>
+          <span class="st-nudge" data-nudge></span>
+        </div>
+        <p class="st-min" data-min hidden></p>
+        <div class="st-ctas">
+          <button type="button" class="st-btn st-btn-primary" data-add-cart>Add to cart</button>
+          <button type="button" class="st-btn st-btn-ghost" data-open-quote>Request a quote</button>
+        </div>
+        <button type="button" class="st-link" data-download>Download mockup</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile sticky price bar -->
+  <div class="st-mobile-bar" data-mobile-bar>
+    <div><span>Total</span><strong data-total-m>AED 0.00</strong></div>
+    <button type="button" class="st-btn st-btn-primary" data-jump-summary>Review order</button>
+  </div>
+
+  <!-- Copy to side dialog -->
+  <dialog class="st-dialog st-dialog-sm" data-copy-dialog>
+    <form method="dialog">
+      <h3>Copy this design to</h3>
+      <div class="st-copy-opts">
+        {views.map((v) => <button value={v.id} data-copy-to={v.id}>{v.label}</button>)}
+      </div>
+      <button value="" class="st-link">Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Cart drawer -->
+  <aside class="st-drawer" data-cart aria-hidden="true" aria-label="Cart">
+    <div class="st-drawer-head">
+      <h3>Your cart</h3>
+      <button type="button" data-close-cart aria-label="Close cart">×</button>
+    </div>
+    <ul class="st-cart-items" data-cart-items></ul>
+    <div class="st-drawer-foot">
+      <div class="st-cart-total"><span>Total incl. VAT</span><strong data-cart-total>AED 0.00</strong></div>
+      <button type="button" class="st-btn st-btn-primary" data-checkout>Checkout</button>
+      <p class="st-small" data-checkout-note hidden>Online payment is coming soon. For now, send this as a quote request and we will confirm within one working day.</p>
+    </div>
+  </aside>
+  <div class="st-scrim" data-scrim hidden></div>
+
+  <!-- Quote dialog -->
+  <dialog class="st-dialog" data-quote-dialog>
+    <form class="st-quote-form" data-contact-form data-quote-form action="/contact.php" method="post" novalidate>
+      <div class="st-dialog-head">
+        <h3>Request a quote</h3>
+        <button type="button" data-close-quote aria-label="Close">×</button>
+      </div>
+      <p class="st-small">We will send your design, sizes and mockup to our team and reply on WhatsApp or email within one working day.</p>
+      <div class="st-quote-preview" data-quote-preview></div>
+      <input aria-hidden="true" autocomplete="off" class="st-hp" name="website" tabindex="-1" type="text" />
+      <label>Your name *<input name="your-name" autocomplete="name" required maxlength="200" /></label>
+      <label>Phone or WhatsApp *<input name="your-phone" type="tel" autocomplete="tel" required maxlength="60" /></label>
+      <label>Email<input name="your-email" type="email" autocomplete="email" maxlength="254" /></label>
+      <label>Needed by<input name="your-deadline" type="date" /></label>
+      <label>Anything else?<textarea name="your-notes" rows="3" maxlength="2000"></textarea></label>
+      <p class="st-form-msg" data-quote-msg role="status"></p>
+      <button type="submit" class="st-btn st-btn-primary">Send request</button>
+      <a class="st-link" href={wa} target="_blank" rel="noopener">Or chat with us on WhatsApp</a>
+    </form>
+  </dialog>
+
+  <div class="st-toast" data-toast role="status" aria-live="polite"></div>
+
+  <script>
+    import '../scripts/studio/designer.ts';
+  </script>
+</StudioLayout>
