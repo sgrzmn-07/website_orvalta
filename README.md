@@ -1,97 +1,63 @@
-# Orvalta WordPress Draft Publisher
+# Orvalta website
 
-Minimal local Node.js utility for sending a Markdown post from VS Code to WordPress as a draft using the WordPress REST API and Application Password authentication.
+The orvalta.com website as a static [Astro](https://astro.build) site. It was ported
+from the WordPress site (ArcHub theme + Elementor), keeping the same design, and replaces
+WordPress, jQuery, Elementor's scripts, Slider Revolution and the theme's 265 KB script
+with a few small modules on GSAP and Flickity.
 
-## What this does
+## Commands
 
-- Reads a local Markdown file
-- Uses the first non-empty H1 line as the post title
-- Converts the remaining Markdown body to HTML
-- Creates a WordPress post with `status: "draft"`
-
-## Requirements
-
-- Node.js 18+
-- A WordPress user with permission to create posts
-- A WordPress Application Password for that user
-
-## Project files
-
-- `package.json`: project metadata, dependencies, and the `publish` script
-- `.gitignore`: keeps secrets and local dependencies out of version control
-- `.env.example`: documents required environment variables
-- `src/config.js`: loads and validates environment configuration
-- `src/validate.js`: validates CLI input and Markdown structure
-- `src/markdown.js`: parses Markdown input and converts body content to HTML
-- `src/wordpress.js`: sends the post to the WordPress REST API
-- `src/publish.js`: CLI entrypoint and orchestration
-
-## Setup
-
-1. Copy `.env.example` to `.env`
-2. Fill in `WP_BASE_URL`, `WP_USERNAME`, and `WP_APP_PASSWORD`
-3. Use your site base URL only, for example `https://your-site.com`
-4. The script trims a trailing slash from `WP_BASE_URL` automatically if you include one
-5. Install dependencies:
-
-```powershell
-npm.cmd install
+```sh
+npm install
+npm run dev       # local dev server at http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/ locally
 ```
 
-## Markdown input format
+Node 22.12 or newer.
 
-The first non-empty line must be an H1 title:
+## Where things are
 
-```md
-# Example Post Title
+| Path | What it is |
+| --- | --- |
+| `src/site.config.ts` | Site settings: email, phone, WhatsApp number, analytics IDs |
+| `src/pages/` | One file per page. URLs are the same as on the old site. |
+| `src/components/SiteHeader.astro`, `SiteFooter.astro` | Header and footer for inner pages (the home page has its own sidebar layout) |
+| `src/layouts/Base.astro` | `<head>`, fonts, analytics, cookie notice, WhatsApp button |
+| `src/styles/theme.css` | The theme + Elementor CSS from the old site |
+| `src/styles/pages/*.css` | Per-page Elementor CSS |
+| `src/styles/site.css` | Our own additions |
+| `src/scripts/` | Front-end behaviour: carousels, scroll animations, sticky header, product filter, forms |
+| `public/media/` | Images and the catalog PDF (was `wp-content/uploads`) |
+| `public/contact.php` | Form handler. Emails form submissions to info@orvalta.com |
+| `public/.htaccess` | HTTPS, redirects from old WordPress URLs, caching |
+| `tools/port/` | The one-off scripts used to port the WordPress pages (kept for reference) |
 
-This is the body of the post.
-```
+## Forms
 
-Only `title + content` are supported in this version. No frontmatter, excerpt, slug, categories, tags, or featured image are included.
+All forms (callback, contact, footer "Register in our Community") post to `/contact.php`,
+which sends an email with PHP `mail()`. This needs PHP, so forms only work on the
+cPanel hosting, not on Vercel previews. Spam protection: hidden honeypot field and a
+per-IP limit of 10 submissions an hour. Change the recipient in `public/contact.php`.
 
-## Run
+## Deploying to SpeedyPages (cPanel Git)
 
-1. Create a Markdown file, for example `content/example.md`
-2. Put the title on the first non-empty line as an H1
-3. Add the post body below the title
-4. Run the publisher with the file path
+Every push to `main` runs `.github/workflows/build-deploy-branch.yml`, which builds the
+site and pushes the finished files to the `deploy` branch (cPanel has no Node, so it
+can't build the site itself). `deploy/.cpanel.yml` travels with them and tells cPanel
+to copy the files into `public_html`.
 
-Example Markdown:
+One-time setup in cPanel:
 
-```md
-# Example Post Title
+1. Back up `public_html` (File Manager, then Compress), then remove the WordPress files from it.
+2. Open **Git Version Control** and click **Create**.
+3. Turn on **Clone a Repository**. Clone URL: `https://github.com/sgrzmn-07/website_orvalta.git`.
+   Repository Path: `repositories/website_orvalta` (not inside public_html). Name: `orvalta`.
+4. After it clones, click **Manage**, open **Basic Information**, set **Checked-Out Branch** to `deploy`, and click **Update**.
+5. Open **Pull or Deploy**. Click **Update from Remote**, then **Deploy HEAD Commit**.
 
-This is the body of the post.
-```
+Each later release: merge to `main`, wait about a minute for the GitHub Action, then
+in cPanel click **Update from Remote** and **Deploy HEAD Commit**.
 
-Command:
-
-```powershell
-node src/publish.js .\content\example.md
-```
-
-Or use the package script:
-
-```powershell
-npm.cmd run publish -- .\content\example.md
-```
-
-## Output
-
-On success, the script prints:
-
-- The source file path
-- The new post ID
-- The returned WordPress status
-- The post link when WordPress includes one
-
-## Notes
-
-- The script fails fast if required environment variables are missing
-- It does not publish content live; it always creates drafts
-- It does not store credentials in code or commit them to version control
-
-## Next safe step
-
-Add a small frontmatter parser for optional `slug` and `excerpt`, while keeping draft-by-default behavior and the same modular structure.
+Check that `https://orvalta.com/contact.php` returns a JSON "Method not allowed" message,
+then send a test message from the contact page.

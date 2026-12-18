@@ -1,0 +1,28 @@
+/* Site-specific additions on top of the ported theme CSS */
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+
+/* Lightbox for product images (replaces Fresco) */
+.orv-lightbox{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(10,10,12,.92);animation:orvFade .25s ease}
+.orv-lightbox figure{margin:0;max-width:90vw;max-height:88vh;text-align:center}
+.orv-lightbox img{max-width:90vw;max-height:80vh;object-fit:contain;display:block;margin:0 auto}
+.orv-lightbox figcaption{color:#fff;font-size:15px;margin-top:14px;opacity:.85}
+.orv-lightbox button{position:absolute;background:none;border:0;color:#fff;font-size:44px;line-height:1;padding:16px;cursor:pointer;opacity:.8}
+.orv-lightbox button:hover,.orv-lightbox button:focus-visible{opacity:1}
+.orv-lightbox .lb-close{top:8px;right:12px}
+.orv-lightbox .lb-prev{left:8px;top:50%;transform:translateY(-50%)}
+.orv-lightbox .lb-next{right:8px;top:50%;transform:translateY(-50%)}
+@keyframes orvFade{from{opacity:0}to{opacity:1}}
+
+/* Contact form states (replaces Contact Form 7's script) */
+.wpcf7 form .wpcf7-response-output:empty{display:none}
+.wpcf7 form.submitting [type=submit]{opacity:.6;pointer-events:none}
+
+/* Core Flickity layout (the theme relied on Flickity's own stylesheet for this) */
+.flickity-enabled{position:relative}
+.flickity-enabled .flickity-viewport{overflow:hidden;position:relative;height:100%;touch-action:pan-y}
+.flickity-enabled .flickity-slider{position:absolute;width:100%;height:100%;left:0}
+.flickity-enabled .flickity-cell{position:absolute;left:0}
+
+/* Phones: carousel arrows are hidden, as on the original theme */
+@media (max-width: 767px){.carousel-nav{display:none!important}}
+.flickity-page-dots{margin-top:24px;text-align:center}

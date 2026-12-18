@@ -1,0 +1,12 @@
+---
+import { site } from '../site.config';
+const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+---
+<div class="qlwapp" style="--qlwapp-scheme-font-family:inherit;--qlwapp-scheme-font-size:18px;--qlwapp-scheme-icon-size:60px;--qlwapp-scheme-icon-font-size:24px;--qlwapp-scheme-box-max-height:400px;--qlwapp-scheme-brand:#25d366;--qlwapp-scheme-text:#ffffff;--qlwapp-scheme-text-secondary:#303030;">
+  <div class="qlwapp__container qlwapp__container--bottom-right qlwapp__container--rounded">
+    <a class="qlwapp__button qlwapp__button--button" href={href} target="_blank" rel="noopener">
+      <i class="qlwapp__icon qlwapp-whatsapp-icon"></i>
+      <span class="qlwapp__text">How can I help you?</span>
+    </a>
+  </div>
+</div>
