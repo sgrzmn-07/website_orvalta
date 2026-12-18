@@ -4,11 +4,11 @@
 // close-up of how it will look, and get the price as they go.
 
 import {
-  garments, colours, tippings, sizes, sizeSurcharge, unitsPerCm, placements,
+  garments, colours, tippings, sizes, sizeSurcharge, unitsPerCm, placements, garmentPhotos, spotFor,
   methods, views, quantityTiers, vatRate,
 } from '../../data/studio';
 import type { MethodId, ViewId, GarmentId } from '../../data/studio';
-import { garmentDefs, garmentBase, garmentShading, garmentDetails, garmentKnit, garmentBox, luminance } from './garment';
+import { garmentDefs, garmentBase, garmentDetails, luminance, preloadPhotos, setInlinePhotos } from './garment';
 import { initTurnstile, turnstileToken, resetTurnstile } from '../turnstile';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -78,9 +78,9 @@ function halfExtents(l: Layer) {
 /** Keep the size within the method's limits and the logo on the garment. */
 function clamp(l: Layer) {
   l.scale = Math.max(minScale(l), Math.min(maxScale(l), l.scale));
-  const b = garmentBox;
-  l.x = Math.max(b.x, Math.min(b.x + b.w, l.x));
-  l.y = Math.max(b.y, Math.min(b.y + b.h, l.y));
+  const b = garmentPhotos[state.garment][l.view];
+  l.x = Math.max(b.x + 10, Math.min(b.x + b.w - 10, l.x));
+  l.y = Math.max(b.y + 10, Math.min(b.y + b.h - 10, l.y));
 }
 
 function toSvgPoint(e: { clientX: number; clientY: number }) {
@@ -135,16 +135,13 @@ function buildSide(target: SVGSVGElement, v: ViewId, opts: SideOpts = {}) {
   const layers = opts.layers ?? state.layers.filter((l) => l.view === v);
   const m = (l: Layer) => opts.method ?? l.method;
   target.replaceChildren();
-  target.insertAdjacentHTML('beforeend', `<defs>${garmentDefs(g, v, s)}</defs>${garmentBase(g, v, state.colour, s)}${garmentKnit(g, v, state.colour, s)}`);
-  const dtf = el('g', { 'clip-path': `url(#clip-${s})` }, target);
+  target.insertAdjacentHTML('beforeend', `<defs>${garmentDefs(g, v, s, state.colour)}</defs>${garmentBase(g, v, s)}`);
+  // DTF film takes the full fold shading; embroidery sits on top and takes part of it (in the filters).
+  const dtf = el('g', { mask: `url(#gm-${s})` }, target);
   for (const l of layers.filter((x) => m(x) === 'dtf')) dtf.appendChild(layerNode(l, s, 'dtf', !!opts.live));
-  // Fabric shows through a DTF print, so lay the knit over it too.
-  target.insertAdjacentHTML('beforeend', garmentKnit(g, v, state.colour, s, 0.5) + garmentShading(g, v, state.colour, s));
-  const emb = el('g', { 'clip-path': `url(#clip-${s})` }, target);
+  target.insertAdjacentHTML('beforeend', `<g mask="url(#gm-${s})">${garmentDetails(g, v, s, tipStripes())}</g>`);
+  const emb = el('g', { mask: `url(#gm-${s})` }, target);
   for (const l of layers.filter((x) => m(x) === 'embroidery')) emb.appendChild(layerNode(l, s, 'embroidery', !!opts.live));
-  // Embroidery sits on top of the fabric, so it only takes part of the fold shading.
-  if (layers.some((x) => m(x) === 'embroidery')) target.insertAdjacentHTML('beforeend', garmentShading(g, v, state.colour, s, 0.45));
-  target.insertAdjacentHTML('beforeend', garmentDetails(g, v, state.colour, s, tipStripes()));
   if (opts.live) drawSelection(target);
 }
 
@@ -207,11 +204,12 @@ function renderThumbs() {
 /** The two finish samples: the selected (or a sample) logo as DTF and as embroidery, close up. */
 const sampleLayer: Layer = {
   id: -1, view: 'front', kind: 'text', method: 'embroidery', name: 'Sample', text: 'ORVALTA', font: 'Outfit',
-  colour: '#c4202f', nw: 190, nh: 44, x: 244, y: 150, scale: 0.17, rot: 0,
+  colour: '#c4202f', nw: 190, nh: 44, x: 244, y: 150, scale: 0.2, rot: 0,
 };
 function renderFinishes() {
   const l = selectedLayer() || state.layers.find((x) => x.view === state.view) || state.layers[0] || null;
-  const subject: Layer = l ?? { ...sampleLayer, colour: luminance(state.colour) > 0.6 ? '#c4202f' : '#ffffff' };
+  const at = spotFor(state.garment, placements[0]);
+  const subject: Layer = l ?? { ...sampleLayer, x: at.x, y: at.y, colour: luminance(state.colour) > 0.6 ? '#c4202f' : '#ffffff' };
   for (const m of ['dtf', 'embroidery'] as MethodId[]) {
     const s = $<SVGSVGElement>(`[data-finish-svg="${m}"]`);
     const shown: Layer = { ...subject, method: m };
@@ -376,9 +374,10 @@ function place(id: string, announce = true) {
   const p = placements.find((x) => x.id === id)!;
   if (!l) return;
   l.view = p.view;
-  l.x = p.x;
-  l.y = p.y;
-  l.rot = p.rot || 0;
+  const at = spotFor(state.garment, p);
+  l.x = at.x;
+  l.y = at.y;
+  l.rot = at.rot;
   l.scale = (p.cm[l.method] * unitsPerCm) / l.nw;
   const maxH = p.cm[l.method] * unitsPerCm * 1.1;
   if (l.nh * l.scale > maxH) l.scale = maxH / l.nh;
@@ -645,7 +644,20 @@ function renderFabrics() {
 
 $$<HTMLInputElement>('input[name="garment"]').forEach((r) =>
   r.addEventListener('change', () => {
+    const from = state.garment;
     state.garment = r.value as GarmentId;
+    // Keep each logo in the same place on the new garment.
+    for (const l of state.layers) {
+      const p = l.placement && placements.find((x) => x.id === l.placement);
+      if (p) {
+        const at = spotFor(state.garment, p);
+        Object.assign(l, { x: at.x, y: at.y, rot: at.rot });
+      } else {
+        const a = garmentPhotos[from][l.view], b = garmentPhotos[state.garment][l.view];
+        l.y = b.neckY + (l.y - a.neckY);
+      }
+      clamp(l);
+    }
     renderFabrics();
     renderAll();
   }),
@@ -738,7 +750,9 @@ async function sidePng(v: ViewId, size = 800): Promise<HTMLCanvasElement> {
   s.setAttribute('viewBox', '0 0 400 480');
   s.setAttribute('width', String(size));
   s.setAttribute('height', String((size * 480) / 400));
-  buildSide(s, v);
+  await preloadPhotos();
+  setInlinePhotos(true);
+  try { buildSide(s, v); } finally { setInlinePhotos(false); }
   const xml = new XMLSerializer().serializeToString(s);
   const img = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml));
   const c = document.createElement('canvas');
