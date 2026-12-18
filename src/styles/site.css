@@ -16,3 +16,9 @@
 /* Contact form states (replaces Contact Form 7's script) */
 .wpcf7 form .wpcf7-response-output:empty{display:none}
 .wpcf7 form.submitting [type=submit]{opacity:.6;pointer-events:none}
+
+/* Core Flickity layout (the theme relied on Flickity's own stylesheet for this) */
+.flickity-enabled{position:relative}
+.flickity-enabled .flickity-viewport{overflow:hidden;position:relative;height:100%;touch-action:pan-y}
+.flickity-enabled .flickity-slider{position:absolute;width:100%;height:100%;left:0}
+.flickity-enabled .flickity-cell{position:absolute;left:0}

@@ -65,3 +65,29 @@ export function initForms() {
     wrap?.classList.add('js');
   });
 }
+
+// Footer "Register in our Community" signup: emails the address to the team.
+export function initNewsletter() {
+  document.querySelectorAll<HTMLFormElement>('form[data-newsletter-form]').forEach((form) => {
+    const out = form.parentElement?.querySelector<HTMLElement>('.ld_sf_response');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!email?.value || !email.checkValidity()) {
+        if (out) out.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      form.classList.add('form-submitting');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (out) out.textContent = res.ok && data.ok ? 'Thank you for subscribing!' : data.message || 'Something went wrong. Please try again.';
+        if (res.ok && data.ok) form.reset();
+      } catch {
+        if (out) out.textContent = 'Something went wrong. Please try again.';
+      } finally {
+        form.classList.remove('form-submitting');
+      }
+    });
+  });
+}

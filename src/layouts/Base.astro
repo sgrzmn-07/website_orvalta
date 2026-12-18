@@ -52,7 +52,6 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="icon" href="/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/assets/theme/assets/vendors/liquid-icon/lqd-essentials/fonts/lqd-essentials.woff2" as="font" type="font/woff2" crossorigin />
-    {pageCss && <style is:inline set:html={pageCss} />}
     {site.gtmId && (
       <script is:inline define:vars={{ gtmId: site.gtmId }}>
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtmId);
@@ -71,6 +70,8 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     )}
   </head>
   <body class={bodyClass} dir="ltr" data-mobile-nav-breakpoint="1200" data-mobile-nav-style="minimal" data-mobile-nav-scheme="gray" data-mobile-nav-trigger-alignment="right" data-mobile-header-scheme="gray" data-mobile-logo-alignment="default" data-mobile-header-builder="true" data-overlay-onmobile="false" data-lqd-cc="true">
+    {/* Page CSS from Elementor. Must load after the bundled theme CSS, which Astro puts at the end of <head>. */}
+    {pageCss && <style is:inline set:html={pageCss} />}
     <a class="screen-reader-text skip-link" href="#lqd-site-content">Skip to content</a>
     <div id="wrap">
       <slot />

@@ -32,6 +32,8 @@ function parseOptions(el: Element): CarouselOptions {
 // The server markup has a pre-built viewport/slider; Flickity builds its own.
 function unwrapCells(el: HTMLElement) {
   const slider = el.querySelector(':scope .flickity-slider');
+  const viewport = el.querySelector(':scope .flickity-viewport');
+  (el as any)._lqdClasses = { slider: slider?.className || '', viewport: viewport?.className || '' };
   if (!slider) return;
   const cells = Array.from(slider.children);
   const wrap = el.querySelector(':scope > .flickity-viewport-wrap, :scope > .flickity-viewport');
@@ -125,6 +127,11 @@ export function initCarousels() {
       friction: 0.28,
     });
     el.classList.add('lqd-carousel-ready');
+    // keep the theme's layout classes on Flickity's own viewport/slider
+    const keep = (el as any)._lqdClasses || {};
+    el.querySelector('.flickity-viewport')?.classList.add(...String(keep.viewport).split(/\s+/).filter(Boolean));
+    el.querySelector('.flickity-slider')?.classList.add(...String(keep.slider).split(/\s+/).filter(Boolean));
+    flkty.resize();
     (el as any).flickity = flkty;
     if (opts.prevNextButtons) buildNav(container, el, flkty, opts);
     if (opts.fullwidthSide) fullwidthSide(el, flkty);

@@ -4,11 +4,12 @@ import { initAnimations } from './animations';
 import { initCarousels } from './carousels';
 import { initHeader } from './header';
 import { initFilters } from './filters';
-import { initForms } from './forms';
+import { initForms, initNewsletter } from './forms';
 import { initCookieNotice } from './cookies';
 import { initCounters } from './counters';
 import { initLightbox } from './lightbox';
 import { initCursor } from './cursor';
+import { initTextRotators } from './rotator';
 
 function run(name: string, fn: () => void) {
   try {
@@ -23,10 +24,12 @@ function boot() {
   run('carousels', initCarousels);
   run('filters', initFilters);
   run('forms', initForms);
+  run('newsletter', initNewsletter);
   run('cookies', initCookieNotice);
   run('counters', initCounters);
   run('lightbox', initLightbox);
   run('cursor', initCursor);
+  run('rotators', initTextRotators);
   run('animations', initAnimations);
 }
 
