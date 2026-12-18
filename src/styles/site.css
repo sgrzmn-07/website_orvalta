@@ -126,3 +126,17 @@
 @media (prefers-reduced-motion: reduce) {
   .orv-studio-txt, .orv-new-badge { animation: none; }
 }
+
+/* Home sidebar: Design Studio button under Download Catalog */
+.orv-studio-cta-wrap { width: 100%; margin-top: 12px; }
+.orv-studio-cta {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; overflow: hidden;
+  padding: 12px 18px; border-radius: 4px; color: #fff !important; font-size: 15px; font-weight: 600; text-decoration: none;
+  background: linear-gradient(110deg, #5b3b94, #941434, #5b3b94); background-size: 200% 100%;
+  animation: orv-studio-shine 5s linear infinite;
+  box-shadow: 0 6px 18px rgba(91, 59, 148, 0.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.orv-studio-cta:hover, .orv-studio-cta:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(91, 59, 148, 0.4); }
+.orv-studio-cta .orv-new-badge { background: #fff; color: #941434; animation: none; }
+@media (prefers-reduced-motion: reduce) { .orv-studio-cta { animation: none; } }
