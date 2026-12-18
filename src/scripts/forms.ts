@@ -1,3 +1,5 @@
+import { turnstileToken, resetTurnstile } from './turnstile';
+
 // Callback / contact forms: post to /contact.php (sends mail from the cPanel host).
 export function initForms() {
   document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((form) => {
@@ -41,6 +43,12 @@ export function initForms() {
 
       setState('submitting');
       if (submit) submit.disabled = true;
+      const token = await turnstileToken(form);
+      if (token === null) {
+        setState('failed', 'Please wait a moment and try again. We are checking that you are not a robot.');
+        if (submit) submit.disabled = false;
+        return;
+      }
       try {
         const res = await fetch(form.action, {
           method: 'POST',
@@ -59,6 +67,7 @@ export function initForms() {
         setState('failed', 'There was an error trying to send your message. Please try again later.');
       } finally {
         if (submit) submit.disabled = false;
+        resetTurnstile(form);
       }
     });
     wrap?.classList.remove('no-js');
@@ -78,6 +87,12 @@ export function initNewsletter() {
         return;
       }
       form.classList.add('form-submitting');
+      const token = await turnstileToken(form);
+      if (token === null) {
+        if (out) out.textContent = 'Please wait a moment and try again.';
+        form.classList.remove('form-submitting');
+        return;
+      }
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         const data = await res.json().catch(() => ({}));
@@ -87,6 +102,7 @@ export function initNewsletter() {
         if (out) out.textContent = 'Something went wrong. Please try again.';
       } finally {
         form.classList.remove('form-submitting');
+        resetTurnstile(form);
       }
     });
   });

@@ -16,6 +16,19 @@ const SITE_NAME     = 'Orvalta website';
 const ALLOWED_HOSTS = ['orvalta.com', 'www.orvalta.com'];
 const MAX_PER_HOUR  = 10;                       // per IP
 
+// Private settings live outside public_html so they never ship with the site:
+//   /home/<cpanel-user>/orvalta-config.php
+//   <?php return ['turnstile_secret' => 'your-secret-key'];
+// With no secret set, the Turnstile check is skipped.
+$config = [];
+$configFile = dirname(__DIR__) . '/orvalta-config.php';
+if (is_file($configFile)) {
+    $loaded = include $configFile;
+    if (is_array($loaded)) {
+        $config = $loaded;
+    }
+}
+
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
@@ -54,8 +67,35 @@ if (field('website') !== '') {
     respond(200, true, 'Thank you for your message. We will call you back soon.');
 }
 
+// Visitor IP. The site sits behind Cloudflare, so REMOTE_ADDR is a Cloudflare edge.
+$ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+if (!filter_var($ip, FILTER_VALIDATE_IP)) {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+}
+
+// Cloudflare Turnstile check.
+$turnstileSecret = (string) ($config['turnstile_secret'] ?? '');
+if ($turnstileSecret !== '') {
+    $token = field('cf-turnstile-response', 2048);
+    if ($token === '') {
+        respond(403, false, 'Please confirm you are not a robot and try again.');
+    }
+    $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => http_build_query(['secret' => $turnstileSecret, 'response' => $token, 'remoteip' => $ip]),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 10,
+    ]);
+    $raw = curl_exec($ch);
+    curl_close($ch);
+    $result = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($result) || empty($result['success'])) {
+        respond(403, false, 'We could not confirm you are not a robot. Please refresh the page and try again.');
+    }
+}
+
 // Simple per-IP rate limit using a temp file.
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $rlFile = sys_get_temp_dir() . '/orvalta_form_' . md5($ip);
 $now = time();
 $hits = [];

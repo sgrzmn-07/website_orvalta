@@ -69,7 +69,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       </>
     )}
   </head>
-  <body class={bodyClass} dir="ltr" data-mobile-nav-breakpoint="1200" data-mobile-nav-style="minimal" data-mobile-nav-scheme="gray" data-mobile-nav-trigger-alignment="right" data-mobile-header-scheme="gray" data-mobile-logo-alignment="default" data-mobile-header-builder="true" data-overlay-onmobile="false" data-lqd-cc="true">
+  <body class={bodyClass} dir="ltr" data-mobile-nav-breakpoint="1200" data-mobile-nav-style="minimal" data-mobile-nav-scheme="gray" data-mobile-nav-trigger-alignment="right" data-mobile-header-scheme="gray" data-mobile-logo-alignment="default" data-mobile-header-builder="true" data-overlay-onmobile="false" data-lqd-cc="true" data-turnstile-sitekey={site.turnstileSiteKey || undefined}>
     {/* Page CSS from Elementor. Must load after the bundled theme CSS, which Astro puts at the end of <head>. */}
     {pageCss && <style is:inline set:html={pageCss} />}
     <a class="screen-reader-text skip-link" href="#lqd-site-content">Skip to content</a>

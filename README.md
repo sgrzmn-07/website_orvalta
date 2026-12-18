@@ -40,6 +40,17 @@ which sends an email with PHP `mail()`. This needs PHP, so forms only work on th
 cPanel hosting, not on Vercel previews. Spam protection: hidden honeypot field and a
 per-IP limit of 10 submissions an hour. Change the recipient in `public/contact.php`.
 
+## Turnstile (spam protection on forms)
+
+1. In Cloudflare, open **Turnstile**, then **Add widget**. Hostname: `orvalta.com`. Widget mode: **Managed**.
+2. Put the **site key** in `src/site.config.ts` (`turnstileSiteKey`). It is public.
+3. Put the **secret key** on the server only: in cPanel File Manager, create `orvalta-config.php`
+   in your home folder (next to `public_html`, not inside it) containing
+   `<?php return ['turnstile_secret' => 'YOUR_SECRET_KEY'];`
+   Never commit the secret key to this repo.
+
+With no site key, the widget isn't loaded. With no secret file, `contact.php` skips the check.
+
 ## Deploying to SpeedyPages (cPanel Git)
 
 Every push to `main` runs `.github/workflows/build-deploy-branch.yml`, which builds the

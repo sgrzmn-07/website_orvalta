@@ -26,3 +26,4 @@
 /* Phones: carousel arrows are hidden, as on the original theme */
 @media (max-width: 767px){.carousel-nav{display:none!important}}
 .flickity-page-dots{margin-top:24px;text-align:center}
+.orv-turnstile{margin-top:12px}.orv-turnstile:empty{display:none}

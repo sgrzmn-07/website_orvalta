@@ -10,6 +10,7 @@ import { initCounters } from './counters';
 import { initLightbox } from './lightbox';
 import { initCursor } from './cursor';
 import { initTextRotators } from './rotator';
+import { initTurnstile } from './turnstile';
 
 function run(name: string, fn: () => void) {
   try {
@@ -23,6 +24,7 @@ function boot() {
   run('header', initHeader);
   run('carousels', initCarousels);
   run('filters', initFilters);
+  run('turnstile', initTurnstile);
   run('forms', initForms);
   run('newsletter', initNewsletter);
   run('cookies', initCookieNotice);
