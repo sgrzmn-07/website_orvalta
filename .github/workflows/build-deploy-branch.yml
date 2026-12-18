@@ -32,12 +32,19 @@ jobs:
       - name: Add cPanel deploy config
         run: cp deploy/.cpanel.yml dist/.cpanel.yml
 
-      - name: Push dist/ to the deploy branch
+      # Add each build as a new commit on top of the existing deploy branch.
+      # cPanel's "Update from Remote" can only fast-forward, so the branch
+      # history must never be rewritten (no force push).
+      - name: Commit dist/ to the deploy branch
         run: |
-          cd dist
-          git init -q -b deploy
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git clone -q --branch deploy --single-branch "$REPO" ../deploy-branch
+          cd ../deploy-branch
+          git rm -rq --ignore-unmatch . >/dev/null
+          cp -a "$GITHUB_WORKSPACE/dist/." .
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -qm "Build ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+          git push -q origin deploy
