@@ -35,6 +35,7 @@ Node 22.12 or newer.
 | `public/media/` | Images and the catalog PDF (was `wp-content/uploads`) |
 | `public/contact.php` | Form handler. Emails form submissions to info@orvalta.com |
 | `public/.htaccess` | HTTPS, redirects from old WordPress URLs, caching |
+| `.github/workflows/deploy.yml` | Builds and uploads the site to SpeedyPages on every push to `main` |
 | `tools/port/` | The one-off scripts used to port the WordPress pages (kept for reference) |
 
 ## Forms
@@ -57,24 +58,23 @@ per-IP limit of 10 submissions an hour. Change the recipient in `public/contact.
 
 With no site key, the widget isn't loaded. With no secret file, `contact.php` skips the check.
 
-## Deploying to SpeedyPages (cPanel Git)
+## Deploying to SpeedyPages
 
-Every push to `main` runs `.github/workflows/build-deploy-branch.yml`, which builds the
-site and pushes the finished files to the `deploy` branch (cPanel has no Node, so it
-can't build the site itself). `deploy/.cpanel.yml` travels with them and tells cPanel
-to copy the files into `public_html`.
+Every push to `main` runs `.github/workflows/deploy.yml`. It builds the site and uploads
+`dist/` to `public_html` over FTPS (`sg101.srvcp.com`). Nothing to click in cPanel.
+You can also run it by hand: GitHub > Actions > Deploy to SpeedyPages > Run workflow.
 
-One-time setup in cPanel:
+One-time setup:
 
-1. Back up `public_html` (File Manager, then Compress), then remove the WordPress files from it.
-2. Open **Git Version Control** and click **Create**.
-3. Turn on **Clone a Repository**. Clone URL: `https://github.com/sgrzmn-07/website_orvalta.git`.
-   Repository Path: `repositories/website_orvalta` (not inside public_html). Name: `orvalta`.
-4. After it clones, click **Manage**, open **Basic Information**, set **Checked-Out Branch** to `deploy`, and click **Update**.
-5. Open **Pull or Deploy**. Click **Update from Remote**, then **Deploy HEAD Commit**.
+1. cPanel > **FTP Accounts**: create an account (e.g. `deploy@orvalta.com`) with
+   Directory `public_html` and a strong generated password.
+2. GitHub repo > Settings > Secrets and variables > Actions > **New repository secret**:
+   `FTP_USERNAME` (the full FTP login, e.g. `deploy@orvalta.com`) and `FTP_PASSWORD`.
 
-Each later release: merge to `main`, wait about a minute for the GitHub Action, then
-in cPanel click **Update from Remote** and **Deploy HEAD Commit**.
+The upload only changes files the site owns. It keeps a list of what it uploaded in
+`public_html/.ftp-deploy-sync-state.json` and only deletes files from that list, so
+other things in `public_html` are left alone. Deleting that file makes the next run
+re-upload everything.
 
 Check that `https://orvalta.com/contact.php` returns a JSON "Method not allowed" message,
 then send a test message from the contact page.
