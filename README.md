@@ -40,12 +40,24 @@ which sends an email with PHP `mail()`. This needs PHP, so forms only work on th
 cPanel hosting, not on Vercel previews. Spam protection: hidden honeypot field and a
 per-IP limit of 10 submissions an hour. Change the recipient in `public/contact.php`.
 
-## Deploying to SpeedyPages (cPanel)
+## Deploying to SpeedyPages (cPanel Git)
 
-1. `npm run build`
-2. Upload everything inside `dist/` (including the hidden `.htaccess`) to `public_html/`,
-   replacing the WordPress files. Keep a backup of the old `public_html` first.
-3. Check that `https://orvalta.com/contact.php` returns a JSON "Method not allowed" message.
-4. Send a test message from the contact page.
+Every push to `main` runs `.github/workflows/build-deploy-branch.yml`, which builds the
+site and pushes the finished files to the `deploy` branch (cPanel has no Node, so it
+can't build the site itself). `deploy/.cpanel.yml` travels with them and tells cPanel
+to copy the files into `public_html`.
 
-The `www` → bare domain and HTTPS redirects are in `.htaccess`. Cloudflare can stay as is.
+One-time setup in cPanel:
+
+1. Back up `public_html` (File Manager, then Compress), then remove the WordPress files from it.
+2. Open **Git Version Control** and click **Create**.
+3. Turn on **Clone a Repository**. Clone URL: `https://github.com/sgrzmn-07/website_orvalta.git`.
+   Repository Path: `repositories/website_orvalta` (not inside public_html). Name: `orvalta`.
+4. After it clones, click **Manage**, open **Basic Information**, set **Checked-Out Branch** to `deploy`, and click **Update**.
+5. Open **Pull or Deploy**. Click **Update from Remote**, then **Deploy HEAD Commit**.
+
+Each later release: merge to `main`, wait about a minute for the GitHub Action, then
+in cPanel click **Update from Remote** and **Deploy HEAD Commit**.
+
+Check that `https://orvalta.com/contact.php` returns a JSON "Method not allowed" message,
+then send a test message from the contact page.
