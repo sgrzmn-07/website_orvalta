@@ -282,7 +282,43 @@ function renderLayers() {
     : 'Add a logo, then tap a position or drag it anywhere on the shirt.';
 }
 
+// ---------- 3D view (loaded on demand) ----------
+
+let view3d: Awaited<ReturnType<typeof import('./three-view').mount3D>> | null = null;
+let mode3d = false;
+const state3d = () => ({
+  garment: state.garment, colour: state.colour, tipping: tipStripes(), view: state.view,
+  layers: state.layers.map((l) => ({ ...l })),
+});
+function render3d() {
+  if (mode3d && view3d) { view3d.update(state3d()); view3d.setView(state.view); }
+}
+async function setMode(m: 'photo' | '3d') {
+  mode3d = m === '3d';
+  $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  $('[data-stage]').classList.toggle('is-3d', mode3d);
+  $('[data-3d]').hidden = !mode3d;
+  if (mode3d && state.zoom) { state.zoom = false; renderStage(); }
+  if (!mode3d) { view3d?.pause(); return; }
+  track('studio_3d_open', { garment: state.garment });
+  if (!view3d) {
+    try {
+      const { mount3D } = await import('./three-view');
+      view3d = await mount3D($('[data-3d]'));
+      $('[data-3d-msg]').hidden = true;
+    } catch (err) {
+      $('[data-3d-msg]').textContent = 'Sorry, 3D could not load on this device. The photo view still works.';
+      console.error(err);
+      return;
+    }
+  }
+  view3d.resume();
+  render3d();
+}
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => void setMode(b.dataset.mode as 'photo' | '3d')));
+
 function renderAll() {
+  render3d();
   renderStage();
   renderThumbs();
   renderLayers();

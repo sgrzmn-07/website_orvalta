@@ -37,6 +37,14 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I h
       <div class="st-stage" data-stage>
         <svg class="st-svg" data-svg viewBox="0 0 400 480" role="img" aria-label="Garment preview"></svg>
         <div class="st-stage-hint" data-hint>Upload a logo to start, then drag it anywhere.</div>
+        <div class="st-3d" data-3d hidden>
+          <div class="st-3d-msg" data-3d-msg>Loading 3D…</div>
+          <div class="st-stage-hint st-3d-hint">Drag to turn it. Use Photo to move logos.</div>
+        </div>
+        <div class="st-mode" role="group" aria-label="Preview mode">
+          <button type="button" data-mode="photo" aria-pressed="true">Photo</button>
+          <button type="button" data-mode="3d" aria-pressed="false">3D</button>
+        </div>
       </div>
       <div class="st-views" role="tablist" aria-label="Garment side">
         {views.map((v, i) => (
