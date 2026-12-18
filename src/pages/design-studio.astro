@@ -1,12 +1,11 @@
 ---
 import StudioLayout from '../layouts/StudioLayout.astro';
-import { garments, methods, views, quantityTiers } from '../data/studio';
+import { garments, colours, tippings, sizes, methods, views, quantityTiers } from '../data/studio';
 import { site } from '../site.config';
 
-const g = garments[0];
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I have a question about the Orvalta Design Studio.')}`;
 ---
-<StudioLayout title="Design Studio | Orvalta" description="Design your own branded T-shirts online. Pick the colour and fabric, choose DTF print or embroidery, place your logo and see the price instantly.">
+<StudioLayout title="Design Studio | Orvalta" description="Design your own branded T-shirts and polo shirts online. Pick the garment, colour and fabric, choose DTF print or embroidery, place your logo and see the price instantly.">
   <header class="st-header">
     <a class="st-brand" href="/" aria-label="Orvalta home">
       <img src="/media/2022/03/orv-org-150-red.png" alt="Orvalta" width="110" height="34" />
@@ -29,15 +28,15 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I h
   <section class="st-hero">
     <p class="st-eyebrow">New at Orvalta</p>
     <h1>Design it. <span>Wear it.</span></h1>
-    <p class="st-hero-sub">Build your team’s shirt in minutes. Upload your logo, place it anywhere, and see the price as you go.</p>
+    <p class="st-hero-sub">Build your team’s T-shirts and polos in minutes. Upload your logo, place it anywhere, see it as embroidery or print, and get the price as you go.</p>
   </section>
 
   <main class="st-studio" id="studio">
     <!-- Live preview -->
     <section class="st-stage-wrap" aria-label="Live preview">
       <div class="st-stage" data-stage>
-        <svg class="st-svg" data-svg viewBox="0 0 400 480" role="img" aria-label="T-shirt preview"></svg>
-        <div class="st-stage-hint" data-hint>Upload a logo to start, then drag it into place.</div>
+        <svg class="st-svg" data-svg viewBox="0 0 400 480" role="img" aria-label="Garment preview"></svg>
+        <div class="st-stage-hint" data-hint>Upload a logo to start, then drag it anywhere.</div>
       </div>
       <div class="st-views" role="tablist" aria-label="Garment side">
         {views.map((v, i) => (
@@ -51,11 +50,12 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I h
 
       <div class="st-toolbar" data-toolbar hidden>
         <span class="st-size-readout" data-size-readout></span>
-        <button type="button" data-act="center" title="Centre on the garment">Centre</button>
+        <button type="button" data-act="zoom">Close-up</button>
         <button type="button" data-act="smaller" aria-label="Make smaller">−</button>
         <button type="button" data-act="bigger" aria-label="Make bigger">+</button>
-        <button type="button" data-act="rotate" title="Rotate 15°">⟳</button>
-        <button type="button" data-act="dup" title="Copy to another side">Copy to…</button>
+        <button type="button" data-act="rotate" title="Rotate 15°" aria-label="Rotate">⟳</button>
+        <button type="button" data-act="center" title="Centre on the garment">Centre</button>
+        <button type="button" data-act="dup" title="Copy to the other side">Copy</button>
         <button type="button" class="st-danger" data-act="delete" aria-label="Remove">Remove</button>
       </div>
       <p class="st-warning" data-warning hidden></p>
@@ -64,67 +64,68 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I h
     <!-- Options -->
     <section class="st-panel" aria-label="Options">
       <div class="st-product-head">
-        <h2>{g.name}</h2>
-        <p>from <strong data-from-price>AED {g.basePrice}</strong> a piece</p>
+        <h2 data-product-name>{garments[0].name}</h2>
+        <p>from <strong data-from-price>AED {garments[0].basePrice}</strong> a piece</p>
       </div>
 
       <div class="st-step">
-        <h3><span>1</span> Colour <em data-colour-name>{g.colours[0].name}</em></h3>
+        <h3><span>1</span> Garment</h3>
+        <div class="st-cards st-cards-2" role="radiogroup" aria-label="Garment">
+          {garments.map((g, i) => (
+            <label class="st-card st-card-garment">
+              <input type="radio" name="garment" value={g.id} checked={i === 0} />
+              <span class={`st-garment-icon st-garment-${g.id}`} aria-hidden="true"></span>
+              <span class="st-card-title">{g.name}</span>
+              <span class="st-card-price">from AED {g.basePrice}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="st-step">
+        <h3><span>2</span> Colour <em data-colour-name>{colours[0].name}</em></h3>
         <div class="st-swatches" role="radiogroup" aria-label="Colour">
-          {g.colours.map((c, i) => (
+          {colours.map((c, i) => (
             <button type="button" role="radio" class="st-swatch" style={`--sw:${c.hex}`} data-colour={c.hex} data-name={c.name} aria-checked={i === 0 ? 'true' : 'false'} aria-label={c.name} title={c.name}></button>
           ))}
         </div>
-      </div>
-
-      <div class="st-step">
-        <h3><span>2</span> Fabric</h3>
-        <div class="st-cards st-cards-2" role="radiogroup" aria-label="Fabric">
-          {g.fabrics.map((f, i) => (
-            <label class="st-card">
-              <input type="radio" name="fabric" value={f.id} checked={i === 0} />
-              <span class="st-card-title">{f.name}</span>
-              <span class="st-card-note">{f.note}</span>
-              <span class="st-card-price">{f.surcharge ? `+ AED ${f.surcharge}` : 'Included'}</span>
-            </label>
-          ))}
+        <div class="st-tipping" data-tipping-wrap hidden>
+          <p class="st-sub">Collar and cuff tipping</p>
+          <div class="st-tip-opts" role="radiogroup" aria-label="Collar and cuff tipping">
+            {tippings.map((t, i) => (
+              <button type="button" role="radio" class="st-tip" data-tipping={t.id} aria-checked={i === 0 ? 'true' : 'false'}>
+                <span class="st-tip-swatch">{t.stripes.length ? t.stripes.map((c) => <i style={`background:${c}`}></i>) : <i class="st-tip-none"></i>}</span>
+                {t.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       <div class="st-step">
-        <h3><span>3</span> Decoration</h3>
-        <div class="st-cards st-cards-2" role="radiogroup" aria-label="Decoration method">
-          {Object.values(methods).map((m, i) => (
-            <label class="st-card st-card-method">
-              <input type="radio" name="method" value={m.id} checked={i === 0} />
-              <span class={`st-method-icon st-method-${m.id}`} aria-hidden="true"></span>
-              <span class="st-card-title">{m.name}</span>
-              <span class="st-card-note">{m.tagline}</span>
-              <span class="st-card-price">Min {m.minQty} pcs · up to {m.maxWidthCm} cm wide</span>
-            </label>
-          ))}
-        </div>
+        <h3><span>3</span> Fabric</h3>
+        <div class="st-cards st-cards-2" role="radiogroup" aria-label="Fabric" data-fabrics></div>
       </div>
 
       <div class="st-step">
-        <h3><span>4</span> Your artwork <em data-art-side>on the front</em></h3>
+        <h3><span>4</span> Your logo <em data-art-side>on the front</em></h3>
         <div class="st-upload" data-dropzone>
           <input type="file" id="st-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-file hidden />
           <label for="st-file" class="st-upload-btn">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Upload logo
           </label>
-          <span class="st-upload-note">PNG, JPG, SVG or WEBP. Drop a file here too.</span>
+          <span class="st-upload-note">PNG, JPG, SVG or WEBP. Drop a file here or on the shirt.</span>
         </div>
         <div class="st-text-add">
-          <input type="text" maxlength="40" placeholder="Or add text, e.g. your team name" data-text-input aria-label="Text to add" />
+          <input type="text" maxlength="40" placeholder="Or add text, e.g. SECURITY" data-text-input aria-label="Text to add" />
           <select data-text-font aria-label="Font">
             <option value="Outfit">Modern</option>
             <option value="'Barlow Condensed'">Condensed</option>
-            <option value="Georgia, serif">Classic</option>
-            <option value="'Brush Script MT', cursive">Script</option>
+            <option value="Arial, Helvetica, sans-serif">Classic sans</option>
+            <option value="Georgia, serif">Serif</option>
           </select>
-          <input type="color" value="#ffffff" data-text-colour aria-label="Text colour" />
+          <input type="color" value="#1d1d1f" data-text-colour aria-label="Text colour" />
           <button type="button" data-add-text>Add</button>
         </div>
         <label class="st-check" data-bg-wrap hidden>
@@ -132,12 +133,34 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I h
           Remove white background from this logo
         </label>
         <ul class="st-layers" data-layers></ul>
+        <p class="st-sub">Position</p>
+        <div class="st-chips" data-placements></div>
+        <p class="st-small" data-place-note></p>
       </div>
 
       <div class="st-step">
-        <h3><span>5</span> Sizes and quantities</h3>
+        <h3><span>5</span> Finish <em>for <span data-finish-for>a sample logo</span></em></h3>
+        <div class="st-finishes" role="radiogroup" aria-label="Decoration method">
+          {(['embroidery', 'dtf'] as const).map((id) => {
+            const m = methods[id];
+            return (
+              <label class="st-finish" data-finish={id}>
+                <input type="radio" name="method" value={id} checked={id === 'embroidery'} />
+                <span class="st-finish-view"><svg data-finish-svg={id} viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Close-up</b></span>
+                <span class="st-card-title">{m.name}</span>
+                <span class="st-card-note">{m.feel}</span>
+                <span class="st-card-price">Min {m.minQty} pcs · up to {m.maxWidthCm} cm wide</span>
+              </label>
+            );
+          })}
+        </div>
+        <p class="st-small">Each logo can have its own finish, for example an embroidered chest logo with a printed back.</p>
+      </div>
+
+      <div class="st-step">
+        <h3><span>6</span> Sizes and quantities</h3>
         <div class="st-sizes">
-          {g.sizes.map((s) => (
+          {sizes.map((s) => (
             <label class="st-size">
               <span>{s}</span>
               <input type="number" inputmode="numeric" min="0" max="5000" value="0" data-size={s} aria-label={`Quantity in size ${s}`} />

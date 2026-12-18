@@ -1,22 +1,24 @@
 // Orvalta Design Studio: live garment designer.
-// Customers pick colour, fabric and decoration, place logos or text on each
-// side of the shirt, and see the price update as they go.
+// Customers pick a garment, colour and fabric, place logos or text anywhere on
+// the front or back, choose DTF print or embroidery for each logo, see a
+// close-up of how it will look, and get the price as they go.
 
-import { garments, methods, views, quantityTiers, vatRate } from '../../data/studio';
-import type { MethodId, ViewId, PrintArea } from '../../data/studio';
-import { garmentSvg } from './garment';
+import {
+  garments, colours, tippings, sizes, sizeSurcharge, unitsPerCm, placements,
+  methods, views, quantityTiers, vatRate,
+} from '../../data/studio';
+import type { MethodId, ViewId, GarmentId } from '../../data/studio';
+import { garmentDefs, garmentBase, garmentShading, garmentDetails, garmentKnit, garmentBox, luminance } from './garment';
 import { initTurnstile, turnstileToken, resetTurnstile } from '../turnstile';
 
 const NS = 'http://www.w3.org/2000/svg';
-const g = garments[0];
 
 interface Layer {
   id: number;
   view: ViewId;
   kind: 'image' | 'text';
-  /** Image data URL (possibly with the white background removed). */
+  method: MethodId;
   src?: string;
-  /** The original upload, kept so background removal can be undone. */
   original?: string;
   removeBg?: boolean;
   naturalPx?: number;
@@ -24,24 +26,28 @@ interface Layer {
   text?: string;
   font?: string;
   colour?: string;
-  /** Natural size of the content at scale 1, in viewBox units. */
+  /** Natural size at scale 1, in viewBox units. */
   nw: number;
   nh: number;
   x: number;
   y: number;
   scale: number;
   rot: number;
+  placement?: string;
 }
 
 const state = {
-  colour: g.colours[0].hex,
-  colourName: g.colours[0].name,
-  fabric: g.fabrics[0].id,
-  method: 'dtf' as MethodId,
+  garment: 'tee' as GarmentId,
+  colour: colours[0].hex,
+  colourName: colours[0].name,
+  tipping: 'none',
+  fabric: garments[0].fabrics[0].id,
+  method: 'embroidery' as MethodId,
   view: 'front' as ViewId,
   layers: [] as Layer[],
   selected: null as number | null,
-  qty: Object.fromEntries(g.sizes.map((s) => [s, 0])) as Record<string, number>,
+  zoom: false,
+  qty: Object.fromEntries(sizes.map((s) => [s, 0])) as Record<string, number>,
 };
 let nextId = 1;
 
@@ -50,21 +56,17 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 const svg = $<SVGSVGElement>('[data-svg]');
 const aed = (n: number) => 'AED ' + n.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const garment = () => garments.find((g) => g.id === state.garment)!;
+const tipStripes = () => (state.garment === 'polo' ? tippings.find((t) => t.id === state.tipping)!.stripes : []);
+const viewLabel = (v: ViewId) => views.find((x) => x.id === v)!.label;
 
-// ---------- geometry helpers ----------
+// ---------- geometry ----------
 
-const area = (v: ViewId = state.view): PrintArea => g.areas[v];
-const unitsPerCm = (v: ViewId) => area(v).w / area(v).widthCm;
-const widthCm = (l: Layer) => (l.nw * l.scale) / unitsPerCm(l.view);
-const heightCm = (l: Layer) => (l.nh * l.scale) / unitsPerCm(l.view);
-const maxScale = (l: Layer) => {
-  const maxW = Math.min(methods[state.method].maxWidthCm, area(l.view).widthCm) * unitsPerCm(l.view);
-  const maxH = area(l.view).h;
-  return Math.min(maxW / l.nw, maxH / l.nh);
-};
-const minScale = (l: Layer) => (1.5 * unitsPerCm(l.view)) / l.nw; // 1.5 cm
+const widthCm = (l: Layer) => (l.nw * l.scale) / unitsPerCm;
+const heightCm = (l: Layer) => (l.nh * l.scale) / unitsPerCm;
+const maxScale = (l: Layer) => Math.min((methods[l.method].maxWidthCm * unitsPerCm) / l.nw, (40 * unitsPerCm) / l.nh);
+const minScale = (l: Layer) => (2 * unitsPerCm) / l.nw;
 
-/** Half extents of the rotated box. */
 function halfExtents(l: Layer) {
   const w = l.nw * l.scale, h = l.nh * l.scale, r = (l.rot * Math.PI) / 180;
   return {
@@ -73,14 +75,12 @@ function halfExtents(l: Layer) {
   };
 }
 
+/** Keep the size within the method's limits and the logo on the garment. */
 function clamp(l: Layer) {
   l.scale = Math.max(minScale(l), Math.min(maxScale(l), l.scale));
-  const a = area(l.view);
-  const { hx, hy } = halfExtents(l);
-  const minX = a.x + Math.min(hx, a.w / 2), maxX = a.x + a.w - Math.min(hx, a.w / 2);
-  const minY = a.y + Math.min(hy, a.h / 2), maxY = a.y + a.h - Math.min(hy, a.h / 2);
-  l.x = Math.max(minX, Math.min(maxX, l.x));
-  l.y = Math.max(minY, Math.min(maxY, l.y));
+  const b = garmentBox;
+  l.x = Math.max(b.x, Math.min(b.x + b.w, l.x));
+  l.y = Math.max(b.y, Math.min(b.y + b.h, l.y));
 }
 
 function toSvgPoint(e: { clientX: number; clientY: number }) {
@@ -99,13 +99,12 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, 
   return n;
 }
 
-function layerNode(l: Layer, forExport = false) {
-  const grp = el('g', {
-    transform: `translate(${l.x} ${l.y}) rotate(${l.rot}) scale(${l.scale})`,
-    'data-layer': l.id,
-    class: 'st-layer' + (forExport ? '' : ' is-live'),
-  });
-  if (state.method === 'embroidery') grp.setAttribute('filter', 'url(#st-stitch)');
+const layerTransform = (l: Layer) => `translate(${l.x} ${l.y}) rotate(${l.rot}) scale(${l.scale})`;
+
+/** An outer group carries the finish filter (in garment units); the inner group is transformed. */
+function layerNode(l: Layer, s: string, method: MethodId, live: boolean) {
+  const outer = el('g', { filter: `url(#${method === 'embroidery' ? 'emb' : 'dtf'}-${s})` });
+  const grp = el('g', { transform: layerTransform(l), 'data-layer': l.id, class: 'st-layer' + (live ? ' is-live' : '') }, outer);
   if (l.kind === 'image') {
     el('image', { href: l.src!, x: -l.nw / 2, y: -l.nh / 2, width: l.nw, height: l.nh, preserveAspectRatio: 'xMidYMid meet' }, grp);
   } else {
@@ -115,63 +114,80 @@ function layerNode(l: Layer, forExport = false) {
     }, grp);
     t.textContent = l.text!;
   }
-  // Invisible hit box so thin text and transparent logos are easy to grab.
-  if (!forExport) el('rect', { x: -l.nw / 2, y: -l.nh / 2, width: l.nw, height: l.nh, fill: 'transparent' }, grp);
-  return grp;
+  if (live) el('rect', { x: -l.nw / 2, y: -l.nh / 2, width: l.nw, height: l.nh, fill: 'transparent' }, grp);
+  return outer;
 }
 
-function defs(parent: Element) {
-  const d = el('defs', {}, parent);
-  // Embroidery look: slight thread texture and raised edge.
-  d.insertAdjacentHTML('beforeend', `
-    <filter id="st-stitch" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.25" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.6 0.45" result="grain"/>
-      <feComposite in="grain" in2="d" operator="in" result="grainIn"/>
-      <feMerge result="m"><feMergeNode in="d"/><feMergeNode in="grainIn"/></feMerge>
-      <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="b"/>
-      <feSpecularLighting in="b" surfaceScale="2.5" specularConstant="0.28" specularExponent="18" lighting-color="#fff" result="spec">
-        <feDistantLight azimuth="235" elevation="50"/>
-      </feSpecularLighting>
-      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-      <feMerge><feMergeNode in="m"/><feMergeNode in="specIn"/></feMerge>
-    </filter>`);
+let sfxCounter = 0;
+
+interface SideOpts {
+  live?: boolean;
+  /** Draw these layers instead of the real ones (used for the finish samples). */
+  layers?: Layer[];
+  /** Draw every layer with this method. */
+  method?: MethodId;
 }
 
-/** Builds a complete SVG of one side. Used for the stage, thumbnails and the mockup export. */
-function buildSide(target: SVGSVGElement, v: ViewId, opts: { live?: boolean } = {}) {
+/** Builds a complete SVG of one side: garment, artwork, shading and details. */
+function buildSide(target: SVGSVGElement, v: ViewId, opts: SideOpts = {}) {
+  const s = (target.dataset.sfx ||= `s${++sfxCounter}`);
+  const g = state.garment;
+  const layers = opts.layers ?? state.layers.filter((l) => l.view === v);
+  const m = (l: Layer) => opts.method ?? l.method;
   target.replaceChildren();
-  defs(target);
-  target.insertAdjacentHTML('beforeend', garmentSvg(v, state.colour));
-  const a = area(v);
-  if (opts.live) {
-    el('rect', { x: a.x, y: a.y, width: a.w, height: a.h, rx: 4, class: 'st-area' }, target);
-  }
-  const layersG = el('g', { class: 'st-layers-g' }, target);
-  for (const l of state.layers.filter((x) => x.view === v)) layersG.appendChild(layerNode(l, !opts.live));
+  target.insertAdjacentHTML('beforeend', `<defs>${garmentDefs(g, v, s)}</defs>${garmentBase(g, v, state.colour, s)}${garmentKnit(g, v, state.colour, s)}`);
+  const dtf = el('g', { 'clip-path': `url(#clip-${s})` }, target);
+  for (const l of layers.filter((x) => m(x) === 'dtf')) dtf.appendChild(layerNode(l, s, 'dtf', !!opts.live));
+  // Fabric shows through a DTF print, so lay the knit over it too.
+  target.insertAdjacentHTML('beforeend', garmentKnit(g, v, state.colour, s, 0.5) + garmentShading(g, v, state.colour, s));
+  const emb = el('g', { 'clip-path': `url(#clip-${s})` }, target);
+  for (const l of layers.filter((x) => m(x) === 'embroidery')) emb.appendChild(layerNode(l, s, 'embroidery', !!opts.live));
+  // Embroidery sits on top of the fabric, so it only takes part of the fold shading.
+  if (layers.some((x) => m(x) === 'embroidery')) target.insertAdjacentHTML('beforeend', garmentShading(g, v, state.colour, s, 0.45));
+  target.insertAdjacentHTML('beforeend', garmentDetails(g, v, state.colour, s, tipStripes()));
   if (opts.live) drawSelection(target);
 }
 
 function drawSelection(target: SVGSVGElement) {
+  target.querySelector('.st-sel')?.remove();
   const l = selectedLayer();
   if (!l || l.view !== state.view) return;
   const w = l.nw * l.scale, h = l.nh * l.scale;
+  const k = (target.viewBox.baseVal?.width || 400) / 400; // same on-screen handle size when zoomed in
   const sel = el('g', { transform: `translate(${l.x} ${l.y}) rotate(${l.rot})`, class: 'st-sel' }, target);
-  el('rect', { x: -w / 2 - 3, y: -h / 2 - 3, width: w + 6, height: h + 6, class: 'st-sel-box' }, sel);
-  el('line', { x1: 0, y1: -h / 2 - 3, x2: 0, y2: -h / 2 - 22, class: 'st-sel-stem' }, sel);
-  el('circle', { cx: 0, cy: -h / 2 - 26, r: 9, class: 'st-handle st-handle-rot', 'data-handle': 'rot' }, sel);
+  el('rect', { x: -w / 2 - 3 * k, y: -h / 2 - 3 * k, width: w + 6 * k, height: h + 6 * k, class: 'st-sel-box' }, sel);
+  el('line', { x1: 0, y1: -h / 2 - 3 * k, x2: 0, y2: -h / 2 - 20 * k, class: 'st-sel-stem' }, sel);
+  el('circle', { cx: 0, cy: -h / 2 - 24 * k, r: 8 * k, class: 'st-handle st-handle-rot', 'data-handle': 'rot' }, sel);
   for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-    el('circle', { cx: (sx * (w + 6)) / 2, cy: (sy * (h + 6)) / 2, r: 8, class: 'st-handle', 'data-handle': 'scale' }, sel);
+    el('circle', { cx: (sx * (w + 6 * k)) / 2, cy: (sy * (h + 6 * k)) / 2, r: 7 * k, class: 'st-handle', 'data-handle': 'scale' }, sel);
   }
 }
 
 const selectedLayer = () => state.layers.find((l) => l.id === state.selected) || null;
 
+/** viewBox for a close-up of a layer. */
+function closeupBox(l: Layer, minW = 70) {
+  const { hx, hy } = halfExtents(l);
+  const w = Math.max(minW, hx * 2 * 1.5, hy * 2 * 1.5 * (400 / 480));
+  const h = (w * 480) / 400;
+  return `${l.x - w / 2} ${l.y - h / 2} ${w} ${h}`;
+}
+
 function renderStage() {
+  const l = selectedLayer();
+  const zoomOn = state.zoom && l && l.view === state.view;
+  svg.setAttribute('viewBox', zoomOn ? closeupBox(l!, 90) : '0 0 400 480');
   buildSide(svg, state.view, { live: true });
-  $('[data-hint]').hidden = state.layers.some((l) => l.view === state.view);
+  $('[data-stage]').classList.toggle('is-zoomed', !!zoomOn);
+  $('[data-hint]').hidden = state.layers.some((x) => x.view === state.view);
   renderToolbar();
+}
+
+/** Fast path while dragging: move the layer and its handles without rebuilding the SVG. */
+function updateLayerLive(l: Layer) {
+  svg.querySelector(`[data-layer="${l.id}"]`)?.setAttribute('transform', layerTransform(l));
+  drawSelection(svg);
+  $('[data-size-readout]').textContent = `${widthCm(l).toFixed(1)} × ${heightCm(l).toFixed(1)} cm`;
 }
 
 function renderThumbs() {
@@ -180,15 +196,33 @@ function renderThumbs() {
     let s = box.querySelector('svg') as SVGSVGElement | null;
     if (!s) {
       s = document.createElementNS(NS, 'svg');
-      s.setAttribute('viewBox', '0 0 400 480');
+      s.setAttribute('viewBox', '20 30 360 440');
       box.appendChild(s);
     }
     buildSide(s, v.id);
-    // Avoid duplicate filter ids across thumbnails.
-    s.querySelector('filter')?.setAttribute('id', `st-stitch-${v.id}`);
-    s.querySelectorAll('[filter]').forEach((n) => n.setAttribute('filter', `url(#st-stitch-${v.id})`));
     $(`[data-view-dot="${v.id}"]`).hidden = !state.layers.some((l) => l.view === v.id);
   }
+}
+
+/** The two finish samples: the selected (or a sample) logo as DTF and as embroidery, close up. */
+const sampleLayer: Layer = {
+  id: -1, view: 'front', kind: 'text', method: 'embroidery', name: 'Sample', text: 'ORVALTA', font: 'Outfit',
+  colour: '#c4202f', nw: 190, nh: 44, x: 244, y: 150, scale: 0.17, rot: 0,
+};
+function renderFinishes() {
+  const l = selectedLayer() || state.layers.find((x) => x.view === state.view) || state.layers[0] || null;
+  const subject: Layer = l ?? { ...sampleLayer, colour: luminance(state.colour) > 0.6 ? '#c4202f' : '#ffffff' };
+  for (const m of ['dtf', 'embroidery'] as MethodId[]) {
+    const s = $<SVGSVGElement>(`[data-finish-svg="${m}"]`);
+    const shown: Layer = { ...subject, method: m };
+    shown.scale = Math.min(shown.scale, maxScale(shown));
+    buildSide(s, subject.view, { layers: [shown], method: m });
+    s.setAttribute('viewBox', closeupBox(shown, 46));
+  }
+  $$<HTMLElement>('[data-finish]').forEach((c) => {
+    c.classList.toggle('is-on', c.dataset.finish === (l ? l.method : state.method));
+  });
+  $('[data-finish-for]').textContent = l ? (l.kind === 'text' ? `“${l.text}”` : l.name) : 'a sample logo';
 }
 
 function renderToolbar() {
@@ -196,6 +230,7 @@ function renderToolbar() {
   const bar = $('[data-toolbar]');
   bar.hidden = !l || l.view !== state.view;
   if (l) $('[data-size-readout]').textContent = `${widthCm(l).toFixed(1)} × ${heightCm(l).toFixed(1)} cm`;
+  $('[data-act="zoom"]').textContent = state.zoom ? 'Whole shirt' : 'Close-up';
   renderWarning();
 }
 
@@ -205,9 +240,9 @@ function renderWarning() {
   const msgs: string[] = [];
   if (l && l.kind === 'image' && l.naturalPx) {
     const dpi = l.naturalPx / (widthCm(l) / 2.54);
-    if (dpi < 150) msgs.push(`This logo is low resolution for this size (about ${Math.round(dpi)} dpi). It may print blurry. A larger file or a vector (SVG, AI, PDF) works best.`);
+    if (dpi < 150) msgs.push(`This logo is low resolution for ${widthCm(l).toFixed(0)} cm (about ${Math.round(dpi)} dpi), so it may print soft. A bigger file or a vector (SVG, AI, PDF) works best.`);
   }
-  if (state.method === 'embroidery' && l) msgs.push('Embroidery: fine detail under 1 mm and gradients are simplified to up to 12 thread colours. We will send a stitch proof before production.');
+  if (l?.method === 'embroidery') msgs.push('Embroidery: we turn your logo into stitches (up to 12 thread colours) and send you a stitch proof before production. Text under 5 mm high is too small to stitch.');
   w.hidden = !msgs.length;
   w.textContent = msgs.join(' ');
 }
@@ -215,14 +250,15 @@ function renderWarning() {
 function renderLayers() {
   const list = $('[data-layers]');
   list.replaceChildren();
-  const label = views.find((v) => v.id === state.view)!.label.toLowerCase();
-  $('[data-art-side]').textContent = `on the ${label}`;
+  $('[data-art-side]').textContent = `on the ${viewLabel(state.view).toLowerCase()}`;
   for (const l of state.layers.filter((x) => x.view === state.view)) {
     const li = document.createElement('li');
     li.className = 'st-layer-item' + (l.id === state.selected ? ' is-selected' : '');
-    const thumb = l.kind === 'image' ? `<img src="${l.src}" alt="" />` : `<span class="st-layer-t" style="color:${l.colour}">T</span>`;
-    li.innerHTML = `${thumb}<span class="st-layer-name"></span><span class="st-layer-size">${widthCm(l).toFixed(1)} cm</span><button type="button" aria-label="Remove">×</button>`;
+    li.innerHTML = `${l.kind === 'image' ? '<img alt="" />' : '<span class="st-layer-t">T</span>'}<span class="st-layer-name"></span><span class="st-layer-meta"></span><button type="button" aria-label="Remove">×</button>`;
+    if (l.kind === 'image') (li.querySelector('img') as HTMLImageElement).src = l.src!;
+    else (li.querySelector('.st-layer-t') as HTMLElement).style.color = l.colour!;
     li.querySelector('.st-layer-name')!.textContent = l.kind === 'text' ? `“${l.text}”` : l.name;
+    li.querySelector('.st-layer-meta')!.textContent = `${methods[l.method].name} · ${widthCm(l).toFixed(1)} cm`;
     li.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('button')) return removeLayer(l.id);
       select(l.id);
@@ -230,59 +266,69 @@ function renderLayers() {
     list.appendChild(li);
   }
   const l = selectedLayer();
-  const bgWrap = $('[data-bg-wrap]');
-  bgWrap.hidden = !(l && l.kind === 'image' && l.view === state.view);
-  if (l) ($('[data-remove-bg]') as HTMLInputElement).checked = !!l.removeBg;
+  $('[data-bg-wrap]').hidden = !(l && l.kind === 'image' && l.view === state.view);
+  if (l) $<HTMLInputElement>('[data-remove-bg]').checked = !!l.removeBg;
+  const pl = $('[data-placements]');
+  pl.replaceChildren();
+  for (const p of placements.filter((x) => x.view === state.view)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = p.label;
+    b.className = 'st-chip' + (l && l.placement === p.id ? ' is-on' : '');
+    b.disabled = !l;
+    b.addEventListener('click', () => place(p.id));
+    pl.appendChild(b);
+  }
+  $('[data-place-note]').textContent = l && l.view === state.view
+    ? 'Tap a position to move the selected logo there, or drag it anywhere on the shirt.'
+    : 'Add a logo, then tap a position or drag it anywhere on the shirt.';
 }
 
 function renderAll() {
   renderStage();
   renderThumbs();
   renderLayers();
+  renderFinishes();
   renderPrice();
 }
 
 // ---------- pricing ----------
 
 function computePrice() {
-  const m = methods[state.method];
-  const fabric = g.fabrics.find((f) => f.id === state.fabric)!;
+  const g = garment();
+  const fabric = g.fabrics.find((f) => f.id === state.fabric) || g.fabrics[0];
+  const tip = state.garment === 'polo' ? tippings.find((t) => t.id === state.tipping)! : tippings[0];
   const qty = Object.values(state.qty).reduce((a, b) => a + b, 0);
-  const decorated = views.filter((v) => state.layers.some((l) => l.view === v.id));
-
-  // Each decorated side is priced by the width of all its artwork together.
-  const positions = decorated.map((v) => {
-    const ls = state.layers.filter((l) => l.view === v.id);
-    let x0 = Infinity, x1 = -Infinity;
-    for (const l of ls) {
-      const { hx } = halfExtents(l);
-      x0 = Math.min(x0, l.x - hx);
-      x1 = Math.max(x1, l.x + hx);
-    }
-    const cm = (x1 - x0) / unitsPerCm(v.id);
-    const band = m.pricePerPosition.find((b) => cm <= b.upToCm + 0.05) || m.pricePerPosition[m.pricePerPosition.length - 1];
-    return { view: v, cm, price: band.price };
+  const logos = state.layers.map((l) => {
+    const m = methods[l.method];
+    const cm = widthCm(l);
+    const band = m.pricePerLogo.find((b) => cm <= b.upToCm + 0.05) || m.pricePerLogo[m.pricePerLogo.length - 1];
+    return { l, m, cm, price: band.price };
   });
-  const decoPerPiece = positions.reduce((a, p) => a + p.price, 0);
+  const decoPerPiece = logos.reduce((a, p) => a + p.price, 0);
   let garmentTotal = 0;
-  for (const s of g.sizes) garmentTotal += state.qty[s] * (g.basePrice + fabric.surcharge + (g.sizeSurcharge[s] || 0));
+  for (const s of sizes) garmentTotal += state.qty[s] * (g.basePrice + fabric.surcharge + tip.surcharge + (sizeSurcharge[s] || 0));
   const decoTotal = qty * decoPerPiece;
   const tier = [...quantityTiers].reverse().find((t) => qty >= t.min) || quantityTiers[0];
   const nextTier = quantityTiers.find((t) => t.min > qty);
   const discount = (garmentTotal + decoTotal) * tier.discount;
-  const setup = positions.length * m.setupPerPosition;
+  const setup = logos.reduce((a, p) => a + p.m.setupPerLogo, 0);
   const net = garmentTotal + decoTotal - discount + setup;
   const vat = net * vatRate;
-  return { m, fabric, qty, positions, decoPerPiece, garmentTotal, decoTotal, tier, nextTier, discount, setup, net, vat, total: net + vat };
+  const minQty = Math.max(0, ...logos.map((p) => p.m.minQty));
+  return { g, fabric, tip, qty, logos, decoPerPiece, garmentTotal, decoTotal, tier, nextTier, discount, setup, net, vat, total: net + vat, minQty };
 }
 
 function renderPrice() {
   const p = computePrice();
   const lines: [string, string][] = [];
-  lines.push([`${p.qty} × ${g.name}, ${p.fabric.name}`, aed(p.garmentTotal)]);
-  for (const pos of p.positions) lines.push([`${p.m.name}, ${pos.view.label} (${pos.cm.toFixed(1)} cm) × ${p.qty}`, aed(pos.price * p.qty)]);
+  lines.push([`${p.qty} × ${p.g.name}, ${p.fabric.name}${p.tip.surcharge ? ', tipped collar' : ''}`, aed(p.garmentTotal)]);
+  for (const x of p.logos) {
+    const where = x.l.placement ? placements.find((pl) => pl.id === x.l.placement)!.label : viewLabel(x.l.view);
+    lines.push([`${x.m.name}, ${where} (${x.cm.toFixed(1)} cm) × ${p.qty}`, aed(x.price * p.qty)]);
+  }
   if (p.discount > 0) lines.push([`Quantity discount −${Math.round(p.tier.discount * 100)}%`, '−' + aed(p.discount)]);
-  if (p.setup > 0) lines.push([`Embroidery setup (${p.positions.length} position${p.positions.length > 1 ? 's' : ''})`, aed(p.setup)]);
+  if (p.setup > 0) lines.push(['Embroidery digitising (one-off)', aed(p.setup)]);
   lines.push([`VAT ${Math.round(vatRate * 100)}%`, aed(p.vat)]);
   const dl = $('[data-lines]');
   dl.replaceChildren();
@@ -298,44 +344,68 @@ function renderPrice() {
   $('[data-unit]').textContent = p.qty ? `${aed(p.total / p.qty)} a piece` : '';
   $('[data-nudge]').textContent = p.nextTier && p.qty > 0 ? `Add ${p.nextTier.min - p.qty} more to save ${Math.round(p.nextTier.discount * 100)}%` : '';
   $$('[data-tier]').forEach((t) => t.classList.toggle('is-on', Number(t.dataset.tier) === p.tier.min));
-  $('[data-from-price]').textContent = aed(g.basePrice + p.fabric.surcharge);
+  $('[data-from-price]').textContent = aed(p.g.basePrice + p.fabric.surcharge + p.tip.surcharge);
 
-  const minMsg = $('[data-min]');
   const problems: string[] = [];
-  if (!p.positions.length) problems.push('Add a logo or text to at least one side.');
-  if (p.qty < p.m.minQty) problems.push(`${p.m.name} starts at ${p.m.minQty} pieces. You have ${p.qty}.`);
+  if (!p.logos.length) problems.push('Add a logo or text first.');
+  if (p.logos.length && p.qty < p.minQty) problems.push(`The minimum for this design is ${p.minQty} pieces. You have ${p.qty}.`);
+  const minMsg = $('[data-min]');
   minMsg.hidden = !problems.length;
   minMsg.textContent = problems.join(' ');
-  ($('[data-add-cart]') as HTMLButtonElement).disabled = problems.length > 0;
+  $<HTMLButtonElement>('[data-add-cart]').disabled = problems.length > 0;
   return p;
 }
 
 // ---------- layers ----------
 
-function addLayer(l: Omit<Layer, 'id' | 'x' | 'y' | 'scale' | 'rot' | 'view'> & Partial<Layer>) {
-  const a = area();
-  const layer: Layer = { id: nextId++, view: state.view, x: a.x + a.w / 2, y: a.y + a.h * 0.32, scale: 1, rot: 0, ...l };
-  // Start at a sensible size: 70% of the area width, or the method's limit.
-  const startCm = Math.min(state.view.includes('sleeve') ? 7 : 22, methods[state.method].maxWidthCm * 0.85);
-  layer.scale = (startCm * unitsPerCm(layer.view)) / layer.nw;
-  if (layer.nh * layer.scale > a.h * 0.6) layer.scale = (a.h * 0.6) / layer.nh;
-  clamp(layer);
+function addLayer(l: Omit<Layer, 'id' | 'x' | 'y' | 'scale' | 'rot' | 'view' | 'method'> & Partial<Layer>) {
+  const layer: Layer = { id: nextId++, view: state.view, method: state.method, x: 200, y: 200, scale: 1, rot: 0, ...l };
   state.layers.push(layer);
+  // First logo on a side goes to the usual spot: left chest for embroidery, centre for print.
+  const first = state.layers.filter((x) => x.view === state.view).length === 1;
+  const spot = state.view === 'back'
+    ? (layer.method === 'embroidery' ? 'neck' : 'upper-back')
+    : first ? (layer.method === 'embroidery' ? 'left-chest' : 'centre-chest') : 'right-chest';
   state.selected = layer.id;
+  place(spot, false);
+  track('studio_add_artwork', { kind: layer.kind, side: layer.view, method: layer.method });
+}
+
+function place(id: string, announce = true) {
+  const l = selectedLayer();
+  const p = placements.find((x) => x.id === id)!;
+  if (!l) return;
+  l.view = p.view;
+  l.x = p.x;
+  l.y = p.y;
+  l.rot = p.rot || 0;
+  l.scale = (p.cm[l.method] * unitsPerCm) / l.nw;
+  const maxH = p.cm[l.method] * unitsPerCm * 1.1;
+  if (l.nh * l.scale > maxH) l.scale = maxH / l.nh;
+  clamp(l);
+  l.placement = p.id;
+  if (state.view !== l.view) {
+    state.view = l.view;
+    $$('[data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === l.view)));
+  }
   renderAll();
-  track('studio_add_artwork', { kind: layer.kind, side: layer.view });
+  if (announce) toast(`${p.label}, ${widthCm(l).toFixed(1)} cm wide.`);
 }
 
 function removeLayer(id: number) {
   state.layers = state.layers.filter((l) => l.id !== id);
-  if (state.selected === id) state.selected = null;
+  if (state.selected === id) { state.selected = null; state.zoom = false; }
   renderAll();
 }
 
 function select(id: number | null) {
   state.selected = id;
+  const l = selectedLayer();
+  if (l) setMethodInputs(l.method);
+  else state.zoom = false;
   renderStage();
   renderLayers();
+  renderFinishes();
 }
 
 function loadImage(src: string) {
@@ -360,10 +430,9 @@ async function handleFile(file: File) {
   const w = img.naturalWidth || 300, h = img.naturalHeight || 300;
   const isVector = file.type === 'image/svg+xml';
   addLayer({ kind: 'image', src, original: src, name: file.name.replace(/\.[^.]+$/, '').slice(0, 40), nw: 100, nh: (100 * h) / w, naturalPx: isVector ? undefined : w });
-  // JPGs nearly always have a white box around the logo, so offer to remove it.
+  // JPGs nearly always have a white box around the logo, so remove it.
   if (file.type === 'image/jpeg') {
-    const l = selectedLayer()!;
-    await setRemoveBg(l, true);
+    await setRemoveBg(selectedLayer()!, true);
     toast('We removed the white background. Untick the box under the upload button to keep it.');
   }
 }
@@ -374,8 +443,7 @@ async function setRemoveBg(l: Layer, on: boolean) {
     l.src = l.original;
   } else {
     const img = await loadImage(l.original!);
-    const max = 1600;
-    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(img.naturalWidth * k));
     c.height = Math.max(1, Math.round(img.naturalHeight * k));
@@ -383,9 +451,7 @@ async function setRemoveBg(l: Layer, on: boolean) {
     ctx.drawImage(img, 0, 0, c.width, c.height);
     const d = ctx.getImageData(0, 0, c.width, c.height);
     for (let i = 0; i < d.data.length; i += 4) {
-      const r = d.data[i], gg = d.data[i + 1], b = d.data[i + 2];
-      const minC = Math.min(r, gg, b);
-      // Fade out near-white pixels, keeping a soft edge.
+      const minC = Math.min(d.data[i], d.data[i + 1], d.data[i + 2]);
       if (minC > 225) d.data[i + 3] = Math.round(d.data[i + 3] * Math.max(0, (250 - minC) / 25));
     }
     ctx.putImageData(d, 0, 0);
@@ -400,7 +466,6 @@ function addText() {
   if (!text) return input.focus();
   const font = $<HTMLSelectElement>('[data-text-font]').value;
   const colour = $<HTMLInputElement>('[data-text-colour]').value;
-  // Measure the text at font-size 40.
   const t = el('text', { x: -9999, y: -9999, 'font-family': font, 'font-size': 40, 'font-weight': 700 }, svg);
   t.textContent = text;
   const box = t.getBBox();
@@ -419,16 +484,7 @@ type Gesture =
 
 const pointers = new Map<number, { x: number; y: number }>();
 let gesture: Gesture | null = null;
-let rafPending = false;
-
-function scheduleStage() {
-  if (rafPending) return;
-  rafPending = true;
-  requestAnimationFrame(() => {
-    rafPending = false;
-    renderStage();
-  });
-}
+let raf = 0;
 
 function pinchInfo() {
   const [a, b] = [...pointers.values()];
@@ -464,7 +520,7 @@ svg.addEventListener('pointerdown', (e) => {
     return;
   }
   gesture = null;
-  if (state.selected !== null) select(null);
+  if (state.selected !== null && !state.zoom) select(null);
 });
 
 svg.addEventListener('pointermove', (e) => {
@@ -477,9 +533,7 @@ svg.addEventListener('pointermove', (e) => {
   if (gesture.type === 'move' && pointers.size === 1) {
     l.x = p.x - gesture.dx;
     l.y = p.y - gesture.dy;
-    // Snap to the centre line.
-    const cx = area(l.view).x + area(l.view).w / 2;
-    if (Math.abs(l.x - cx) < 4) l.x = cx;
+    if (Math.abs(l.x - 200) < 3) l.x = 200; // snap to the centre line
   } else if (gesture.type === 'scale') {
     l.scale = (gesture.s0 * Math.hypot(p.x - l.x, p.y - l.y)) / Math.max(1, gesture.d0);
   } else if (gesture.type === 'rot') {
@@ -492,17 +546,17 @@ svg.addEventListener('pointermove', (e) => {
     l.scale = (gesture.s0 * pi.d) / Math.max(1, gesture.d0);
     l.rot = (((gesture.r0 + pi.a - gesture.a0) % 360) + 360) % 360;
   }
+  l.placement = undefined;
   clamp(l);
-  scheduleStage();
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => updateLayerLive(l));
 });
 
 function endPointer(e: PointerEvent) {
   pointers.delete(e.pointerId);
   if (pointers.size === 0 && gesture) {
     gesture = null;
-    renderThumbs();
-    renderLayers();
-    renderPrice();
+    renderAll();
   } else if (pointers.size === 1 && gesture?.type === 'pinch') {
     gesture = null;
   }
@@ -510,22 +564,24 @@ function endPointer(e: PointerEvent) {
 svg.addEventListener('pointerup', endPointer);
 svg.addEventListener('pointercancel', endPointer);
 
-// Keyboard nudging.
 document.addEventListener('keydown', (e) => {
   const l = selectedLayer();
   if (!l || (e.target as HTMLElement).closest('input, textarea, select, dialog')) return;
-  const step = e.shiftKey ? 10 : 2;
+  const step = e.shiftKey ? 10 : 1.5;
   const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
   if (moves[e.key]) {
     l.x += moves[e.key][0];
     l.y += moves[e.key][1];
+    l.placement = undefined;
     clamp(l);
     renderAll();
     e.preventDefault();
   } else if (e.key === 'Delete' || e.key === 'Backspace') {
     removeLayer(l.id);
     e.preventDefault();
-  } else if (e.key === 'Escape') select(null);
+  } else if (e.key === 'Escape') {
+    select(null);
+  }
 });
 
 // ---------- toolbar ----------
@@ -536,10 +592,10 @@ $('[data-toolbar]').addEventListener('click', (e) => {
   const act = (e.target as HTMLElement).closest('button')?.dataset.act;
   const l = selectedLayer();
   if (!act || !l) return;
-  const a = area(l.view);
-  if (act === 'center') { l.x = a.x + a.w / 2; l.rot = 0; }
-  if (act === 'bigger') l.scale *= 1.1;
-  if (act === 'smaller') l.scale /= 1.1;
+  if (act === 'zoom') { state.zoom = !state.zoom; renderStage(); return; }
+  if (act === 'center') { l.x = 200; l.rot = 0; }
+  if (act === 'bigger') l.scale *= 1.08;
+  if (act === 'smaller') l.scale /= 1.08;
   if (act === 'rotate') l.rot = (l.rot + 15) % 360;
   if (act === 'delete') return removeLayer(l.id);
   if (act === 'dup') {
@@ -547,6 +603,7 @@ $('[data-toolbar]').addEventListener('click', (e) => {
     copyDialog.showModal();
     return;
   }
+  l.placement = undefined;
   clamp(l);
   renderAll();
 });
@@ -555,18 +612,11 @@ copyDialog.addEventListener('close', () => {
   const to = copyDialog.returnValue as ViewId;
   const l = selectedLayer();
   if (!to || !l) return;
-  const a0 = area(l.view), a1 = area(to);
-  const copy: Layer = { ...l, id: nextId++, view: to };
-  // Keep the same size in cm and the same relative position.
-  copy.scale = (widthCm(l) * unitsPerCm(to)) / l.nw;
-  copy.x = a1.x + ((l.x - a0.x) / a0.w) * a1.w;
-  copy.y = a1.y + ((l.y - a0.y) / a0.h) * a1.h;
-  clamp(copy);
+  const copy: Layer = { ...l, id: nextId++, view: to, placement: undefined };
   state.layers.push(copy);
-  setView(to);
-  select(copy.id);
-  renderAll();
-  toast(`Copied to the ${views.find((v) => v.id === to)!.label.toLowerCase()}.`);
+  state.selected = copy.id;
+  place(to === 'back' ? (copy.method === 'embroidery' ? 'neck' : 'upper-back') : 'left-chest', false);
+  toast(`Copied to the ${to}. Drag it where you want it.`);
 });
 
 // ---------- options ----------
@@ -574,11 +624,32 @@ copyDialog.addEventListener('close', () => {
 function setView(v: ViewId) {
   state.view = v;
   $$('[data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === v)));
-  if (selectedLayer()?.view !== v) state.selected = null;
+  if (selectedLayer()?.view !== v) { state.selected = null; state.zoom = false; }
   renderAll();
 }
-
 $$('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view as ViewId)));
+
+function renderFabrics() {
+  const wrap = $('[data-fabrics]');
+  const g = garment();
+  if (!g.fabrics.some((f) => f.id === state.fabric)) state.fabric = g.fabrics[0].id;
+  wrap.innerHTML = g.fabrics
+    .map((f) => `<label class="st-card"><input type="radio" name="fabric" value="${f.id}" ${f.id === state.fabric ? 'checked' : ''} />
+      <span class="st-card-title">${f.name}</span><span class="st-card-note">${f.note}</span>
+      <span class="st-card-price">${f.surcharge ? `+ AED ${f.surcharge}` : 'Included'}</span></label>`)
+    .join('');
+  $$<HTMLInputElement>('input[name="fabric"]', wrap).forEach((r) => r.addEventListener('change', () => { state.fabric = r.value; renderPrice(); }));
+  $('[data-tipping-wrap]').hidden = state.garment !== 'polo';
+  $('[data-product-name]').textContent = g.name;
+}
+
+$$<HTMLInputElement>('input[name="garment"]').forEach((r) =>
+  r.addEventListener('change', () => {
+    state.garment = r.value as GarmentId;
+    renderFabrics();
+    renderAll();
+  }),
+);
 
 $$('[data-colour]').forEach((b) =>
   b.addEventListener('click', () => {
@@ -586,40 +657,43 @@ $$('[data-colour]').forEach((b) =>
     state.colourName = b.dataset.name!;
     $$('[data-colour]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     $('[data-colour-name]').textContent = state.colourName;
-    // Suggest a readable text colour for the new garment.
-    const hex = state.colour.replace('#', '');
-    const lum = (0.299 * parseInt(hex.slice(0, 2), 16) + 0.587 * parseInt(hex.slice(2, 4), 16) + 0.114 * parseInt(hex.slice(4, 6), 16)) / 255;
-    $<HTMLInputElement>('[data-text-colour]').value = lum > 0.6 ? '#1d1d1f' : '#ffffff';
-    renderStage();
-    renderThumbs();
-  }),
-);
-
-$$<HTMLInputElement>('input[name="fabric"]').forEach((r) =>
-  r.addEventListener('change', () => {
-    state.fabric = r.value;
-    renderPrice();
-  }),
-);
-
-$$<HTMLInputElement>('input[name="method"]').forEach((r) =>
-  r.addEventListener('change', () => {
-    state.method = r.value as MethodId;
-    let shrunk = false;
-    for (const l of state.layers) {
-      const before = l.scale;
-      clamp(l);
-      if (l.scale < before - 1e-6) shrunk = true;
-    }
-    if (shrunk) toast(`${methods[state.method].name} is up to ${methods[state.method].maxWidthCm} cm wide, so we resized your artwork.`);
+    $<HTMLInputElement>('[data-text-colour]').value = luminance(state.colour) > 0.6 ? '#1d1d1f' : '#ffffff';
     renderAll();
   }),
 );
 
+$$('[data-tipping]').forEach((b) =>
+  b.addEventListener('click', () => {
+    state.tipping = b.dataset.tipping!;
+    $$('[data-tipping]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    renderAll();
+    renderPrice();
+  }),
+);
+
+function setMethodInputs(m: MethodId) {
+  $$<HTMLInputElement>('input[name="method"]').forEach((r) => (r.checked = r.value === m));
+}
+
+function setMethod(m: MethodId) {
+  state.method = m;
+  setMethodInputs(m);
+  const onSide = state.layers.filter((x) => x.view === state.view);
+  const l = selectedLayer() || (onSide.length === 1 ? onSide[0] : null);
+  if (l) {
+    l.method = m;
+    const before = l.scale;
+    clamp(l);
+    if (l.scale < before - 1e-6) toast(`${methods[m].name} goes up to ${methods[m].maxWidthCm} cm wide, so we resized this logo.`);
+  }
+  renderAll();
+}
+$$<HTMLInputElement>('input[name="method"]').forEach((r) => r.addEventListener('change', () => setMethod(r.value as MethodId)));
+$$<HTMLElement>('[data-finish]').forEach((c) => c.addEventListener('click', () => setMethod(c.dataset.finish as MethodId)));
+
 $$<HTMLInputElement>('[data-size]').forEach((inp) => {
   inp.addEventListener('input', () => {
-    const n = Math.max(0, Math.min(5000, Math.floor(Number(inp.value) || 0)));
-    state.qty[inp.dataset.size!] = n;
+    state.qty[inp.dataset.size!] = Math.max(0, Math.min(5000, Math.floor(Number(inp.value) || 0)));
     renderPrice();
   });
   inp.addEventListener('focus', () => inp.select());
@@ -639,7 +713,6 @@ drop.addEventListener('drop', (e) => {
   const f = (e as DragEvent).dataTransfer?.files?.[0];
   if (f) void handleFile(f);
 });
-// Dropping straight onto the shirt works too.
 const stage = $('[data-stage]');
 stage.addEventListener('dragover', (e) => e.preventDefault());
 stage.addEventListener('drop', (e) => {
@@ -671,11 +744,16 @@ async function sidePng(v: ViewId, size = 800): Promise<HTMLCanvasElement> {
   const c = document.createElement('canvas');
   c.width = size;
   c.height = (size * 480) / 400;
-  c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+  const ctx = c.getContext('2d')!;
+  const grad = ctx.createRadialGradient(c.width / 2, c.height * 0.35, 10, c.width / 2, c.height * 0.4, c.width * 0.8);
+  grad.addColorStop(0, '#f4f4f3');
+  grad.addColorStop(1, '#dcdcdb');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
   return c;
 }
 
-/** All decorated sides side by side, with a caption. */
 async function mockupCanvas(size = 600) {
   const sides = views.filter((v) => state.layers.some((l) => l.view === v.id));
   const list = sides.length ? sides : [views[0]];
@@ -685,19 +763,19 @@ async function mockupCanvas(size = 600) {
   c.width = size * parts.length;
   c.height = h + 70;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#f4f2ef';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, c.width, c.height);
   parts.forEach((p, i) => {
     ctx.drawImage(p, i * size, 0);
     ctx.fillStyle = '#555';
     ctx.font = '600 18px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(list[i].label, i * size + size / 2, h + 10);
+    ctx.fillText(list[i].label, i * size + size / 2, h + 24);
   });
   ctx.fillStyle = '#941434';
-  ctx.font = '600 16px Inter, sans-serif';
+  ctx.font = '600 15px Inter, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(`Orvalta Design Studio · ${g.name} · ${state.colourName} · ${methods[state.method].name}`, 20, h + 48);
+  ctx.fillText(`Orvalta Design Studio · ${garment().name} · ${state.colourName}`, 20, h + 56);
   return c;
 }
 
@@ -714,21 +792,25 @@ $('[data-download]').addEventListener('click', async () => {
 
 function orderSpec() {
   const p = computePrice();
-  const sizes = g.sizes.filter((s) => state.qty[s] > 0).map((s) => `${s}: ${state.qty[s]}`).join(', ') || '-';
+  const sz = sizes.filter((s) => state.qty[s] > 0).map((s) => `${s}: ${state.qty[s]}`).join(', ') || '-';
   const art = state.layers
-    .map((l) => `- ${views.find((v) => v.id === l.view)!.label}: ${l.kind === 'text' ? `text "${l.text}"` : `logo "${l.name}"`}, ${widthCm(l).toFixed(1)} x ${heightCm(l).toFixed(1)} cm${l.rot ? `, rotated ${Math.round(l.rot)}°` : ''}`)
+    .map((l) => {
+      const where = l.placement ? placements.find((x) => x.id === l.placement)!.label : `${viewLabel(l.view)} (custom position)`;
+      return `- ${where}: ${methods[l.method].name}, ${l.kind === 'text' ? `text "${l.text}"` : `logo "${l.name}"`}, ${widthCm(l).toFixed(1)} x ${heightCm(l).toFixed(1)} cm${l.rot ? `, rotated ${Math.round(l.rot)}°` : ''}`;
+    })
     .join('\n');
   return {
     p,
     text:
       `Design Studio order\n` +
-      `Garment: ${g.name}\nColour: ${state.colourName}\nFabric: ${p.fabric.name}\nDecoration: ${p.m.name}\n` +
-      `Sizes: ${sizes}\nTotal pieces: ${p.qty}\n\nArtwork:\n${art || '-'}\n\n` +
+      `Garment: ${p.g.name}\nColour: ${state.colourName}\nFabric: ${p.fabric.name}\n` +
+      (state.garment === 'polo' ? `Collar and cuffs: ${p.tip.name}\n` : '') +
+      `Sizes: ${sz}\nTotal pieces: ${p.qty}\n\nArtwork:\n${art || '-'}\n\n` +
       `Website price: ${aed(p.total)} incl. VAT (${p.qty ? aed(p.total / p.qty) : '-'} a piece)`,
   };
 }
 
-// ---------- cart (stored in this browser until checkout goes live) ----------
+// ---------- cart (kept in this browser until checkout goes live) ----------
 
 interface CartItem { id: string; title: string; detail: string; qty: number; total: number; thumb: string; spec: string }
 const CART_KEY = 'orv-studio-cart';
@@ -752,7 +834,7 @@ function renderCart() {
   if (!items.length) ul.innerHTML = '<li class="st-cart-empty">Your cart is empty.</li>';
   for (const it of items) {
     const li = document.createElement('li');
-    li.innerHTML = `<img alt="" /><div><strong></strong><span></span><b></b></div><button type="button" aria-label="Remove">×</button>`;
+    li.innerHTML = '<img alt="" /><div><strong></strong><span></span><b></b></div><button type="button" aria-label="Remove">×</button>';
     (li.querySelector('img') as HTMLImageElement).src = it.thumb;
     li.querySelector('strong')!.textContent = it.title;
     li.querySelector('span')!.textContent = it.detail;
@@ -770,12 +852,12 @@ function openCart(open: boolean) {
 
 $('[data-add-cart]').addEventListener('click', async () => {
   const { p, text } = orderSpec();
-  const thumb = (await sidePng(state.layers[0]?.view || 'front', 220)).toDataURL('image/png');
+  const thumb = (await sidePng(state.layers[0]?.view || 'front', 220)).toDataURL('image/jpeg', 0.8);
   const items = readCart();
   items.push({
     id: String(Date.now()),
-    title: `${g.name}, ${state.colourName}`,
-    detail: `${p.qty} pcs · ${p.m.name} · ${p.positions.map((x) => x.view.label).join(', ')}`,
+    title: `${p.g.name}, ${state.colourName}`,
+    detail: `${p.qty} pcs · ${p.logos.length} logo${p.logos.length === 1 ? '' : 's'} · ${[...new Set(p.logos.map((x) => x.m.name))].join(' + ')}`,
     qty: p.qty,
     total: p.total,
     thumb,
@@ -792,7 +874,7 @@ $('[data-checkout]').addEventListener('click', () => {
   $('[data-checkout-note]').hidden = false;
   if (readCart().length) {
     openCart(false);
-    openQuote(true);
+    void openQuote(true);
   }
 });
 
@@ -808,7 +890,9 @@ async function openQuote(fromCart = false) {
   prev.replaceChildren();
   if (fromCart) {
     const items = readCart();
-    prev.innerHTML = `<p><strong>${items.length} item${items.length === 1 ? '' : 's'}</strong> from your cart, ${aed(items.reduce((a, b) => a + b.total, 0))} incl. VAT</p>`;
+    const p = document.createElement('p');
+    p.textContent = `${items.length} item${items.length === 1 ? '' : 's'} from your cart, ${aed(items.reduce((a, b) => a + b.total, 0))} incl. VAT`;
+    prev.append(p);
   } else {
     const c = await mockupCanvas(260);
     const img = document.createElement('img');
@@ -816,7 +900,7 @@ async function openQuote(fromCart = false) {
     img.alt = 'Your design';
     const { p } = orderSpec();
     const cap = document.createElement('p');
-    cap.textContent = `${p.qty || 'No'} pieces · ${p.m.name} · ${aed(p.total)} incl. VAT`;
+    cap.textContent = `${p.qty || 'No'} pieces · ${aed(p.total)} incl. VAT`;
     prev.append(img, cap);
   }
   $('[data-quote-msg]').textContent = '';
@@ -857,7 +941,7 @@ quoteForm.addEventListener('submit', async (e) => {
   const notes = String(fd.get('your-notes') || '').trim();
   fd.delete('your-notes');
   fd.set('form_type', 'quote');
-  fd.set('your-product', `Design Studio: ${g.name}`);
+  fd.set('your-product', `Design Studio: ${garment().name}`);
   fd.set('your-quantity', String(qty));
   fd.set('your-message', spec + (notes ? `\n\nCustomer notes:\n${notes}` : ''));
   if (!quoteFromCart) {
@@ -901,9 +985,9 @@ function track(event: string, data: Record<string, unknown>) {
 
 $('[data-jump-summary]').addEventListener('click', () => $('[data-summary]').scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
-// Hide the mobile price bar while the real summary is on screen.
 const bar = $('[data-mobile-bar]');
 new IntersectionObserver(([en]) => bar.classList.toggle('is-hidden', en.isIntersecting), { threshold: 0.2 }).observe($('[data-summary]'));
 
+renderFabrics();
 renderAll();
 renderCart();
