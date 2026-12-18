@@ -134,6 +134,12 @@ export function initCarousels() {
     el.querySelector('.flickity-slider')?.classList.add(...String(keep.slider).split(/\s+/).filter(Boolean));
     flkty.resize();
     (el as any).flickity = flkty;
+    // Several cells are visible at once, so Flickity's aria-hidden on every
+    // unselected cell would hide visible links from screen readers. Drop it.
+    const unhide = () => el.querySelectorAll('.flickity-cell[aria-hidden]').forEach((c) => c.removeAttribute('aria-hidden'));
+    unhide();
+    flkty.on('select', unhide);
+    flkty.on('settle', unhide);
     if (opts.prevNextButtons) buildNav(container, el, flkty, opts);
     if (opts.fullwidthSide) fullwidthSide(el, flkty);
     if (opts.marquee) marquee(flkty, Number(opts.marqueeTickerSpeed) || 0.5);

@@ -44,7 +44,7 @@
 .lqd-contact-form-button-block .orv-quote .orv-quote-wa{flex:1 1 220px;justify-content:center}
 
 /* ---- Product card actions ---- */
-.orv-pf-actions{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:14px;font-weight:600}
+.orv-pf-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:8px 0 0;font-size:14px;font-weight:600}
 .orv-pf-actions a{text-decoration:underline;text-underline-offset:3px}
 .orv-pf-actions .orv-pf-quote{color:#941434}
 .orv-pf-actions .orv-pf-wa{color:#128c4a}
@@ -97,3 +97,6 @@
   .qlwapp .qlwapp__container{transition:transform .3s}
   body.orv-cookie-open .qlwapp .qlwapp__container{transform:translateY(-76px)}
 }
+.orv-wrap{max-width:1200px;margin:0 auto;padding:40px 15px 0}
+.orv-quote ::placeholder{color:rgba(0,0,0,.42)!important;opacity:1}
+#lqd-contents-wrap.orv-wrap{max-width:1200px!important;width:100%!important;margin:0 auto!important;padding:40px 15px 0!important}#lqd-contents-wrap.orv-wrap .lqd-pf-row{margin-left:-15px;margin-right:-15px}

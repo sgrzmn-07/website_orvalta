@@ -46,7 +46,8 @@ const orgLd = {
   email: site.email,
   telephone: site.phone.replace(/\s+/g, ''),
   areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
-  // Add address and openingHours here once confirmed.
+  // Same hours as the footer. Add `address` once confirmed.
+  openingHours: 'Mo-Fr 09:00-18:00',
 };
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---

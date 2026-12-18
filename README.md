@@ -21,6 +21,10 @@ Node 22.12 or newer.
 | Path | What it is |
 | --- | --- |
 | `src/site.config.ts` | Site settings: email, phone, WhatsApp number, analytics IDs |
+| `src/data/products.ts` | The product list. Add or edit products here. |
+| `src/data/categories.ts` | Product categories and their pages at `/products/<slug>/`. Fill in `priceFrom`, `moq` and `turnaround` to show them. |
+| `src/components/QuoteForm.astro` | The quote form used on home, products, contact and category pages |
+| `src/components/ProductGrid.astro` | Product cards with Get a quote / WhatsApp links |
 | `src/pages/` | One file per page. URLs are the same as on the old site. |
 | `src/components/SiteHeader.astro`, `SiteFooter.astro` | Header and footer for inner pages (the home page has its own sidebar layout) |
 | `src/layouts/Base.astro` | `<head>`, fonts, analytics, cookie notice, WhatsApp button |
@@ -35,8 +39,10 @@ Node 22.12 or newer.
 
 ## Forms
 
-All forms (callback, contact, footer "Register in our Community") post to `/contact.php`,
-which sends an email with PHP `mail()`. This needs PHP, so forms only work on the
+All forms (quote form, footer "Register in our Community") post to `/contact.php`,
+which sends an email with PHP `mail()`. The quote form can attach one artwork file
+(PDF, image, AI, EPS or PSD, up to 8 MB). If uploads fail on the server, check that PHP's
+`upload_max_filesize` and `post_max_size` in cPanel > MultiPHP INI Editor are at least 10M. This needs PHP, so forms only work on the
 cPanel hosting, not on Vercel previews. Spam protection: hidden honeypot field and a
 per-IP limit of 10 submissions an hour. Change the recipient in `public/contact.php`.
 
@@ -72,3 +78,9 @@ in cPanel click **Update from Remote** and **Deploy HEAD Commit**.
 
 Check that `https://orvalta.com/contact.php` returns a JSON "Method not allowed" message,
 then send a test message from the contact page.
+
+## Click tracking
+
+`src/scripts/tracking.ts` pushes these events to the dataLayer (GA4 / GTM):
+`whatsapp_click`, `phone_click`, `email_click`, `catalog_download`, and
+`contact_form_submit` (with `form_type` and `product`). Mark them as key events in GA4.
