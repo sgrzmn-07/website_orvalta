@@ -23,6 +23,7 @@ Node 22.12 or newer.
 | `src/site.config.ts` | Site settings: email, phone, WhatsApp number, analytics IDs |
 | `src/data/products.ts` | The product list. Add or edit products here. |
 | `src/data/categories.ts` | Product categories and their pages at `/products/<slug>/`. Fill in `priceFrom`, `moq` and `turnaround` to show them. |
+| `src/pages/design-studio.astro`, `src/scripts/studio/`, `src/styles/studio.css` | The Design Studio (online shirt designer) at `/design-studio/`. Catalogue and prices are in `src/data/studio.ts` (placeholder data for now). |
 | `src/components/QuoteForm.astro` | The quote form used on home, products, contact and category pages |
 | `src/components/ProductGrid.astro` | Product cards with Get a quote / WhatsApp links |
 | `src/pages/` | One file per page. URLs are the same as on the old site. |
