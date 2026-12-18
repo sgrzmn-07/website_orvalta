@@ -27,3 +27,38 @@
 @media (max-width: 767px){.carousel-nav{display:none!important}}
 .flickity-page-dots{margin-top:24px;text-align:center}
 .orv-turnstile{margin-top:12px}.orv-turnstile:empty{display:none}
+
+/* ---- Quote form ---- */
+.orv-quote .orv-label{display:block;margin:0 0 2px;font-size:12px;line-height:1.4;color:rgba(0,0,0,.62)}
+.orv-quote select.wpcf7-form-control,.orv-quote input[type=date].wpcf7-form-control{width:100%;background-color:transparent;color:inherit;font:inherit;min-height:44px}
+.orv-quote select.wpcf7-form-control{appearance:auto}
+.orv-quote input[type=file].orv-file{width:100%;padding:10px 0;font-size:14px;border:0}
+.orv-quote .orv-consent{margin:4px 0 8px;font-size:12px;color:rgba(0,0,0,.62)}
+.orv-quote .orv-consent a{text-decoration:underline;color:inherit}
+.orv-quote .orv-quote-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.orv-quote .orv-quote-actions .wpcf7-submit{flex:0 1 auto}
+.orv-quote-wa{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:50em;background:#25d366;color:#fff!important;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}
+.orv-quote-wa:hover,.orv-quote-wa:focus-visible{background:#1ebe5a}
+.orv-quote-wa .qlwapp-whatsapp-icon{font-size:18px}
+.lqd-contact-form-button-block .orv-quote .orv-quote-actions .wpcf7-submit{width:auto;flex:1 1 220px}
+.lqd-contact-form-button-block .orv-quote .orv-quote-wa{flex:1 1 220px;justify-content:center}
+
+/* ---- Product card actions ---- */
+.orv-pf-actions{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:14px;font-weight:600}
+.orv-pf-actions a{text-decoration:underline;text-underline-offset:3px}
+.orv-pf-actions .orv-pf-quote{color:#941434}
+.orv-pf-actions .orv-pf-wa{color:#128c4a}
+
+/* ---- Category pages ---- */
+.orv-cat-facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 24px;padding:0;list-style:none}
+.orv-cat-facts li{font-size:15px}
+.orv-cat-facts strong{display:block;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:rgba(0,0,0,.62)}
+.orv-cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+.orv-cat-nav a{display:inline-block;padding:6px 14px;border:1px solid rgba(0,0,0,.15);border-radius:50em;font-size:14px;color:inherit}
+.orv-cat-nav a[aria-current=page]{background:#941434;border-color:#941434;color:#fff}
+
+/* ---- Plain text pages (privacy policy) ---- */
+.orv-prose{max-width:760px;margin:0 auto;padding:60px 0 90px;font-size:16px;line-height:1.7}
+.orv-prose h2{font-size:24px;margin:36px 0 12px}
+.orv-prose ul{padding-left:1.2em}
+.orv-prose a{text-decoration:underline}

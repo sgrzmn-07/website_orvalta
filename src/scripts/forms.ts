@@ -1,8 +1,23 @@
 import { turnstileToken, resetTurnstile } from './turnstile';
 
 // Callback / contact forms: post to /contact.php (sends mail from the cPanel host).
+// Preselect the product in quote forms from data-preselect or ?product=.
+function preselectProduct(form: HTMLFormElement) {
+  const sel = form.querySelector<HTMLSelectElement>('select[data-quote-product]');
+  if (!sel) return;
+  const wanted = (new URLSearchParams(location.search).get('product') || sel.dataset.preselect || '').trim().slice(0, 120);
+  if (!wanted) return;
+  let opt = Array.from(sel.options).find((o) => o.value.toLowerCase() === wanted.toLowerCase());
+  if (!opt) {
+    opt = new Option(wanted, wanted);
+    sel.add(opt, 1);
+  }
+  sel.value = opt.value;
+}
+
 export function initForms() {
   document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((form) => {
+    preselectProduct(form);
     const wrap = form.closest('.wpcf7');
     const output = form.querySelector<HTMLElement>('.wpcf7-response-output');
     const submit = form.querySelector<HTMLInputElement | HTMLButtonElement>('[type="submit"]');
@@ -34,6 +49,21 @@ export function initForms() {
           f.closest('.wpcf7-form-control-wrap')?.appendChild(tip);
         }
       });
+      const tip = (f: Element, text: string) => {
+        valid = false;
+        f.classList.add('wpcf7-not-valid');
+        const t = document.createElement('span');
+        t.className = 'wpcf7-not-valid-tip';
+        t.textContent = text;
+        f.closest('.wpcf7-form-control-wrap')?.appendChild(t);
+      };
+      form.querySelectorAll<HTMLInputElement>('input[type="email"]:not([aria-required="true"])').forEach((f) => {
+        if (f.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) tip(f, 'Please enter a valid email address.');
+      });
+      form.querySelectorAll<HTMLInputElement>('input[type="file"][data-max-bytes]').forEach((f) => {
+        const max = Number(f.dataset.maxBytes);
+        if (f.files?.[0] && f.files[0].size > max) tip(f, `This file is too big. The limit is ${Math.round(max / 1048576)} MB.`);
+      });
       const accept = form.querySelector<HTMLInputElement>('input[type="checkbox"][name^="acceptance"]');
       if (accept && !accept.checked) valid = false;
       if (!valid) {
@@ -58,8 +88,12 @@ export function initForms() {
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           setState('sent', data.message || 'Thank you for your message. We will call you back soon.');
+          (window as any).dataLayer?.push({
+            event: 'contact_form_submit',
+            form_type: (form.querySelector<HTMLInputElement>('input[name="form_type"]')?.value) || 'contact',
+            product: form.querySelector<HTMLSelectElement>('select[data-quote-product]')?.value || undefined,
+          });
           form.reset();
-          (window as any).dataLayer?.push({ event: 'contact_form_submit' });
         } else {
           setState('failed', data.message || 'There was an error trying to send your message. Please try again later.');
         }

@@ -15,6 +15,8 @@ const MAIL_FROM     = 'website@orvalta.com';   // must be an address on the orva
 const SITE_NAME     = 'Orvalta website';
 const ALLOWED_HOSTS = ['orvalta.com', 'www.orvalta.com'];
 const MAX_PER_HOUR  = 10;                       // per IP
+const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;       // artwork upload limit
+const ALLOWED_UPLOADS  = ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'svg', 'ai', 'eps', 'psd'];
 
 // Private settings live outside public_html so they never ship with the site:
 //   /home/<cpanel-user>/orvalta-config.php
@@ -108,7 +110,9 @@ if (count($hits) >= MAX_PER_HOUR) {
 $hits[] = $now;
 @file_put_contents($rlFile, implode(',', $hits), LOCK_EX);
 
-$type = field('form_type', 20) === 'newsletter' ? 'newsletter' : 'contact';
+$type = field('form_type', 20);
+$type = in_array($type, ['newsletter', 'quote'], true) ? $type : 'contact';
+$attachment = null;   // ['name' => ..., 'type' => ..., 'data' => ...]
 
 if ($type === 'newsletter') {
     $email = one_line(field('email', 254));
@@ -118,6 +122,60 @@ if ($type === 'newsletter') {
     $subject = SITE_NAME . ': new community signup';
     $body = "Someone registered in the community from the website footer.\n\nEmail: {$email}\n";
     $replyTo = $email;
+} elseif ($type === 'quote') {
+    $name     = one_line(field('your-name', 200));
+    $phone    = one_line(field('your-phone', 60));
+    $email    = one_line(field('your-email', 254));
+    $product  = one_line(field('your-product', 200));
+    $quantity = one_line(field('your-quantity', 60));
+    $deadline = one_line(field('your-deadline', 20));
+    $message  = field('your-message', 5000);
+
+    if ($name === '' || strlen(preg_replace('/\D/', '', $phone)) < 6) {
+        respond(422, false, 'Please enter your name and a phone or WhatsApp number.');
+    }
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(422, false, 'Please enter a valid email address, or leave it empty.');
+    }
+    if ($deadline !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $deadline)) {
+        $deadline = '';
+    }
+
+    // Optional artwork upload, attached to the email.
+    if (isset($_FILES['artwork']) && is_array($_FILES['artwork']) && ($_FILES['artwork']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        $file = $_FILES['artwork'];
+        if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE || $file['size'] > MAX_UPLOAD_BYTES) {
+            respond(422, false, 'The file is too big. Please send a file under 8 MB, or send it on WhatsApp.');
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
+            respond(422, false, 'The file could not be uploaded. Please try again or send it on WhatsApp.');
+        }
+        $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
+        if (!in_array($ext, ALLOWED_UPLOADS, true)) {
+            respond(422, false, 'Please upload a PDF, image, AI, EPS or PSD file.');
+        }
+        $base = preg_replace('/[^A-Za-z0-9._-]+/', '-', pathinfo((string) $file['name'], PATHINFO_FILENAME));
+        $attachment = [
+            'name' => substr(trim((string) $base, '-.') ?: 'artwork', 0, 80) . '.' . $ext,
+            'type' => 'application/octet-stream',
+            'data' => (string) file_get_contents($file['tmp_name']),
+        ];
+    }
+
+    $subject = SITE_NAME . ': quote request' . ($product !== '' ? ' for ' . $product : '') . ' from ' . $name;
+    $page = one_line((string) ($_SERVER['HTTP_REFERER'] ?? ''));
+    $body = "New quote request from the website.\n\n"
+          . "Name:      {$name}\n"
+          . "Phone:     {$phone}\n"
+          . "WhatsApp:  https://wa.me/" . preg_replace('/\D/', '', $phone) . "\n"
+          . "Email:     " . ($email !== '' ? $email : '-') . "\n"
+          . "Product:   " . ($product !== '' ? $product : '-') . "\n"
+          . "Quantity:  " . ($quantity !== '' ? $quantity : '-') . "\n"
+          . "Needed by: " . ($deadline !== '' ? $deadline : '-') . "\n"
+          . "Artwork:   " . ($attachment ? $attachment['name'] . ' (attached)' : '-') . "\n"
+          . "Page:      {$page}\n\n"
+          . "Details:\n" . ($message !== '' ? $message : '-') . "\n";
+    $replyTo = $email !== '' ? $email : MAIL_TO;
 } else {
     $name    = one_line(field('your-name', 200));
     $email   = one_line(field('your-email', 254));
@@ -144,9 +202,25 @@ $headers = [
     'From: ' . SITE_NAME . ' <' . MAIL_FROM . '>',
     'Reply-To: ' . $replyTo,
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
     'X-Mailer: Orvalta-Site',
 ];
+
+if ($attachment) {
+    $boundary = 'orv_' . bin2hex(random_bytes(12));
+    $headers[] = 'Content-Type: multipart/mixed; boundary="' . $boundary . '"';
+    $body = "--{$boundary}\r\n"
+          . "Content-Type: text/plain; charset=UTF-8\r\n"
+          . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+          . $body . "\r\n"
+          . "--{$boundary}\r\n"
+          . "Content-Type: {$attachment['type']}; name=\"{$attachment['name']}\"\r\n"
+          . "Content-Transfer-Encoding: base64\r\n"
+          . "Content-Disposition: attachment; filename=\"{$attachment['name']}\"\r\n\r\n"
+          . chunk_split(base64_encode($attachment['data'])) . "\r\n"
+          . "--{$boundary}--\r\n";
+} else {
+    $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+}
 
 $encodedSubject = '=?UTF-8?B?' . base64_encode(one_line($subject)) . '?=';
 $sent = @mail(MAIL_TO, $encodedSubject, $body, implode("\r\n", $headers), '-f' . MAIL_FROM);
@@ -155,6 +229,9 @@ if (!$sent) {
     respond(500, false, 'There was an error trying to send your message. Please try again later.');
 }
 
-respond(200, true, $type === 'newsletter'
-    ? 'Thank you for subscribing!'
-    : 'Thank you for your message. We will call you back soon.');
+$thanks = [
+    'newsletter' => 'Thank you for subscribing!',
+    'quote'      => 'Thank you. We have your request and will get back to you with a quote.',
+    'contact'    => 'Thank you for your message. We will call you back soon.',
+];
+respond(200, true, $thanks[$type]);
