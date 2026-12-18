@@ -385,3 +385,23 @@
 /* Only artwork and handles take pointer input; fabric shading sits on top but lets touches through. */
 .st-svg * { pointer-events: none; }
 .st-svg .st-layer, .st-svg .st-layer *, .st-svg .st-handle { pointer-events: auto; }
+
+/* Photo / 3D preview */
+.st-mode {
+  position: absolute; top: 14px; right: 14px; z-index: 3; display: flex; padding: 3px; gap: 2px;
+  border-radius: 99px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+.st-mode button {
+  min-height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: transparent;
+  font-size: 13px; font-weight: 600; color: var(--st-muted); cursor: pointer;
+}
+.st-mode button[aria-pressed="true"] { background: #17151a; color: #fff; }
+.st-3d { position: absolute; inset: 0; z-index: 2; touch-action: none; }
+.st-3d[hidden] { display: none; }
+.st-3d canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.st-3d canvas:active { cursor: grabbing; }
+.st-3d-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--st-muted); font-size: 14px; pointer-events: none; padding: 24px; text-align: center; }
+.st-3d-msg[hidden] { display: none; }
+.st-3d-hint { white-space: normal; text-align: center; max-width: 90%; animation: st-fade 0.6s 5s forwards; }
+@keyframes st-fade { to { opacity: 0; } }
+.st-stage.is-3d .st-svg, .st-stage.is-3d [data-hint] { visibility: hidden; }
