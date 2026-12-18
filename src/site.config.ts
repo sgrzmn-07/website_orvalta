@@ -12,7 +12,7 @@ export const site = {
   whatsappMessage: 'Hello, I’d like to make an enquiry regarding your services.',
   // Cloudflare Turnstile site key (public). Leave empty to turn Turnstile off.
   // The matching secret key lives on the server in ~/orvalta-config.php, never in this repo.
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAG1dBtITK9ELM23R',
   gtmId: 'GTM-KRN7N3PQ',
   gaId: 'GT-MJM4Z9XB',
 };
