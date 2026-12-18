@@ -22,3 +22,7 @@
 .flickity-enabled .flickity-viewport{overflow:hidden;position:relative;height:100%;touch-action:pan-y}
 .flickity-enabled .flickity-slider{position:absolute;width:100%;height:100%;left:0}
 .flickity-enabled .flickity-cell{position:absolute;left:0}
+
+/* Phones: carousel arrows are hidden, as on the original theme */
+@media (max-width: 767px){.carousel-nav{display:none!important}}
+.flickity-page-dots{margin-top:24px;text-align:center}

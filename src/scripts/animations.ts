@@ -9,6 +9,24 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Run a callback once when an element scrolls into view. IntersectionObserver
+// doesn't cache positions, so late-loading images can't make it miss.
+const onceIO = new IntersectionObserver(
+  (entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    onceIO.unobserve(e.target);
+    const cb = callbacks.get(e.target);
+    callbacks.delete(e.target);
+    cb?.();
+  }),
+  { rootMargin: '0px 0px -8% 0px' },
+);
+const callbacks = new WeakMap<Element, () => void>();
+function whenVisible(el: Element, cb: () => void) {
+  callbacks.set(el, cb);
+  onceIO.observe(el);
+}
+
 function json<T = any>(el: Element, attr: string, fallback: T): T {
   try {
     const v = el.getAttribute(attr);
@@ -84,15 +102,16 @@ function customAnimations() {
       });
     }
     gsap.set(targets, init);
-    gsap.to(targets, {
-      ...to,
-      duration: (o.duration ?? 1600) / 1000,
-      delay: (o.startDelay ?? 0) / 1000,
-      stagger: (o.delay ?? 160) / 1000,
-      ease: easeOf(o.ease),
-      clearProps: 'transform,opacity,transform-origin',
-      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-      onComplete: () => el.classList.add('lqd-animations-done'),
+    whenVisible(el, () => {
+      gsap.to(targets, {
+        ...to,
+        duration: (o.duration ?? 1600) / 1000,
+        delay: (o.startDelay ?? 0) / 1000,
+        stagger: (o.delay ?? 160) / 1000,
+        ease: easeOf(o.ease),
+        clearProps: 'transform,opacity,transform-origin',
+        onComplete: () => el.classList.add('lqd-animations-done'),
+      });
     });
   });
 }
@@ -140,7 +159,7 @@ function reveal() {
     el.appendChild(bar);
     content.forEach((c) => (c.style.opacity = '0'));
     const d = o.duration ?? 0.5;
-    gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+    const tl = gsap.timeline({ paused: true })
       .to(bar, { scaleX: 1, duration: d, ease: 'power4.inOut' })
       .add(() => {
         content.forEach((c) => (c.style.opacity = '1'));
@@ -149,6 +168,7 @@ function reveal() {
       })
       .to(bar, { scaleX: 0, duration: d, ease: 'power4.inOut' })
       .add(() => bar.remove());
+    whenVisible(el, () => tl.play());
   });
 }
 

@@ -119,7 +119,8 @@ export function initCarousels() {
       groupCells: opts.groupCells ?? false,
       contain: !opts.wrapAround && !opts.marquee,
       prevNextButtons: false,
-      pageDots: opts.pageDots ?? false,
+      // the theme swaps arrows for dots on phones (products carousel)
+      pageDots: opts.pageDots ?? (!!opts.fullwidthSide && window.matchMedia('(max-width: 767px)').matches),
       freeScroll: !!opts.marquee,
       imagesLoaded: true,
       percentPosition: true,
