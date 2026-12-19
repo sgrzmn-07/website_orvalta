@@ -29,13 +29,15 @@ made from the front photos by retouching the neckline, collar and placket.
 
 ## 3D model
 
-`public/media/studio/tee-3d.glb` is the T-shirt from
-https://github.com/prashant3285/garment (made in CLO, MIT License,
-Copyright (c) 2021 Prashant Verma). It was reshaped from a V-neck to a crew
-neck, its textures were removed (the studio adds colour and knit in the
-browser), and it was compressed with meshopt; see
-`scripts/studio/make_tee_3d.mjs`. The polo collar, placket, buttons and
-tipping in 3D are built in code in `src/scripts/studio/three-view.ts`. A
-proper polo model (for example from CLO, or bought with a commercial licence)
-would look better and can replace it. The model's MIT licence text is kept next to it in
-`public/media/studio/tee-3d-LICENSE.txt`.
+`public/media/studio/tee-3d.glb` and `public/media/studio/polo-3d.glb` are the
+free models from mint.gg:
+https://mint.gg/free-3d-models/white-crew-neck-t-shirt and
+https://mint.gg/free-3d-models/white-polo-shirt. They were made with AI
+(Mint Modeler) and are released under CC0 1.0, so no credit is required.
+Each was scaled to real size, given a grey shading map in place of its colour
+texture (the studio adds the garment colour, knit and lighting in the browser)
+and compressed; see `scripts/studio/make_3d_model.mjs`. The polo tipping on
+the collar and cuffs is traced from the model in
+`src/scripts/studio/three-view.ts`. Professionally made models (for example
+from CLO, or bought with a commercial licence) or 3D scans of Orvalta's own
+garments can replace these files later.

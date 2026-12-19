@@ -288,10 +288,49 @@ let view3d: Awaited<ReturnType<typeof import('./three-view').mount3D>> | null = 
 let mode3d = false;
 const state3d = () => ({
   garment: state.garment, colour: state.colour, tipping: tipStripes(), view: state.view,
-  layers: state.layers.map((l) => ({ ...l })),
+  layers: state.layers.map((l) => ({ ...l })), selected: state.selected,
 });
+const hooks3d = {
+  onSelect: (id: number) => {
+    state.selected = id;
+    renderLayers();
+    renderToolbar();
+  },
+  onMove: (id: number, x: number, y: number, view: ViewId) => {
+    const l = state.layers.find((x2) => x2.id === id);
+    if (!l) return;
+    Object.assign(l, { x, y, view, placement: undefined });
+  },
+  onMoveEnd: () => {
+    const l = selectedLayer();
+    if (l) {
+      clamp(l);
+      if (l.view !== state.view) {
+        state.view = l.view;
+        $$('[data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === l.view)));
+      }
+    }
+    renderAll();
+  },
+  onScale: (id: number, f: number) => {
+    const l = state.layers.find((x) => x.id === id);
+    if (!l) return;
+    l.scale *= f;
+    l.placement = undefined;
+    clamp(l);
+    renderAll();
+  },
+  onReady: () => { $('[data-3d-msg]').hidden = true; },
+};
 function render3d() {
-  if (mode3d && view3d) { view3d.update(state3d()); view3d.setView(state.view); }
+  if (mode3d && view3d) {
+    view3d.update(state3d()).catch((err) => {
+      $('[data-3d-msg]').hidden = false;
+      $('[data-3d-msg]').textContent = 'Sorry, the 3D shirt could not load. The photo view still works.';
+      console.error(err);
+    });
+    view3d.setView(state.view);
+  }
 }
 async function setMode(m: 'photo' | '3d') {
   mode3d = m === '3d';
@@ -304,8 +343,7 @@ async function setMode(m: 'photo' | '3d') {
   if (!view3d) {
     try {
       const { mount3D } = await import('./three-view');
-      view3d = await mount3D($('[data-3d]'));
-      $('[data-3d-msg]').hidden = true;
+      view3d = await mount3D($('[data-3d]'), hooks3d);
     } catch (err) {
       $('[data-3d-msg]').textContent = 'Sorry, 3D could not load on this device. The photo view still works.';
       console.error(err);
